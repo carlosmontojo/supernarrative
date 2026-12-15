@@ -1,8 +1,8 @@
 # Telar — plan de un motor de escritura de novelas con IA
 
 > Nombre en clave: **Telar** (porque su trabajo es que ningún hilo se suelte).
-> **Versión 2**, revisada tras un premortem (§19).
-> Este plan está diseñado desde cero, sin leer el código, el SKILL.md ni la base de datos de SuperNarrative. La comparación entre ambos es el paso siguiente (§20).
+> **Versión 3**: revisada tras un premortem (§19) y tras compararla con SuperNarrative (§20).
+> Este plan está diseñado desde cero, sin leer el código, el SKILL.md ni la base de datos de SuperNarrative. La comparación posterior está en `COMPARACION.md`.
 
 ---
 
@@ -476,6 +476,17 @@ Ejercicio: estamos a finales de 2027 y Telar ha fracasado. Estas son las causas 
 
 ---
 
-## 20. Siguiente paso: comparación con SuperNarrative
+## 20. Incorporado de SuperNarrative
 
-Con este plan cerrado, el siguiente paso es leer SuperNarrative (SKILL.md, scripts, esquema de la base de datos) y hacer una tabla por área —canon, contexto, ciclo, estilo, personajes, adicción, verificación, escala— con tres columnas: qué hace mejor SuperNarrative, qué hace mejor Telar y qué se queda en la versión final. De ahí sale el plan de migración, incluyendo cómo llevar la novela actual de `source/` y `db/narratium.db` al nuevo canon sin perder nada.
+La comparación completa está en `COMPARACION.md`. De ella entran en este plan:
+
+- **Conocimiento graduado** (§2.4): sabe, sospecha, parcial, creencia errónea, olvidó; con cómo lo supo y grado de certeza.
+- **Mentira enlazada con su verdad** (§2.2): toda creencia errónea o mentira apunta al hecho verdadero que contradice.
+- **Relación pública frente a realidad privada** (§2.6).
+- **Pistas graduadas** (§2.8): sutileza 1–10, mecanismo, historial de refuerzos y pista falsa deliberada como tipo propio.
+- **Dependencias entre hilos** (§2.7, §12): un hilo no puede resolverse antes que otro; lo comprueba el código.
+- **Vocabulario de movimientos de hilo** (§2.7): plantar, reforzar, complicar, giro, escalar, casi-revelar, revelar, resolver, subvertir.
+- **Reglas narrativas del autor** (§15): con prioridad, activables, inyectadas en el contexto y comprobadas por los críticos. Las reglas por defecto de SuperNarrative se heredan.
+- **Cero dependencias** (§16): Python y SQLite. La búsqueda vectorial y el servidor MCP pasan a opcionales y posteriores.
+- **Segunda línea base** (§17, §18): la fase 0 compara a tres: modelo solo, SuperNarrative actual y corte vertical de Telar.
+- **Migración** (§14): importador desde una base de SuperNarrative a deltas de Telar.
