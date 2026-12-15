@@ -236,7 +236,8 @@ def compilar(canon, proyecto, contrato):
             actual = sabido[e].get(hid)
             if not actual or actual["nivel"] not in SABE:
                 h = canon.hecho(hid)
-                if h and h["valor"] != e and (h["sujeto"] != e or h["clase"] != "tipado"):
+                # Solo secretos: los datos tipados de otros (oficio, salud, dónde están) son de dominio público.
+                if h and (h["clase"] != "tipado" or hid in contrato.get("no_revelar", [])):
                     ignora.append(f"{_describir(canon, h)} `{hid}`")
                     p.hechos.add(hid)
         bloque = [f"### {canon.nombre(e)}"]
@@ -260,6 +261,8 @@ def compilar(canon, proyecto, contrato):
     for hid, k in relevantes.items():
         if hid not in lector:
             h = canon.hecho(hid)
+            if h["clase"] == "tipado" and hid not in contrato.get("no_revelar", []):
+                continue
             oculto.append(f"{_describir(canon, h)} `{hid}`" + (" — **prohibido revelarlo en esta escena**" if hid in contrato.get("no_revelar", []) else ""))
             p.hechos.add(hid)
     if oculto:
@@ -280,8 +283,10 @@ def compilar(canon, proyecto, contrato):
             l += f": {h['descripcion']}"
         if h["limite_orden"] is not None and h["estado"] != "resuelto":
             falta = escenas_restantes(h["limite_orden"])
-            if falta <= 0:
+            if falta < 0:
                 l += " — **VENCIDO: tenía que estar resuelto ya**"
+            elif falta == 0:
+                l += " — **tiene que quedar resuelto en esta escena**"
             elif falta <= 5 and h["limite_orden"] // 100000 == libro:
                 l += f" — vence en {falta} escena{'s' if falta != 1 else ''}"
         if h["ultimo_orden"] is not None and h["ultimo_orden"] // 100000 == libro and orden - h["ultimo_orden"] >= umb["hilo_sin_tocar"]:
