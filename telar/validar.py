@@ -146,6 +146,13 @@ def validar(canon, proyecto, contrato, delta, texto, paquete_meta=None):
         if e not in presentes:
             inf.add("nota", "ausente_del_contrato", f"El contrato preveía a {canon.nombre(e)} en la escena y el delta no lo da por presente.")
 
+    for e in presentes:
+        if contrato.get("presentes") and e not in contrato["presentes"] and canon.existe(e):
+            est = canon.vigente(e, "fisico", t)
+            inf.add("importante", "presente_no_previsto",
+                    f"{canon.nombre(e)} aparece en la escena y el contrato no lo preveía."
+                    + (f" Su estado según el canon: «{est['valor']}». Coteja que pueda estar ahí." if est else ""))
+
     # ---- lugar y viaje ------------------------------------------------------
     lugar = contrato.get("lugar")
     if lugar and normal:
@@ -254,7 +261,8 @@ def validar(canon, proyecto, contrato, delta, texto, paquete_meta=None):
     # ---- objetos y reglas del mundo ----------------------------------------
     for j, u in enumerate(usa):
         if u["tipo"] == "objeto":
-            cambia = any(o["tipo"] == "hecho" and o.get("sujeto") == u.get("objeto") and o.get("atributo") == "portador" for o in ops)
+            cambia = any(o["tipo"] == "hecho" and o.get("sujeto") == u.get("objeto") and o.get("atributo") == "portador"
+                         and o.get("valor") == u.get("quien") for o in ops)
             p = canon.vigente(u.get("objeto"), "portador", t)
             if not cambia and p and p["valor"] != u.get("quien"):
                 inf.add("importante", "objeto_no_poseido",
