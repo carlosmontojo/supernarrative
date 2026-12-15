@@ -1,6 +1,7 @@
 # Telar — plan de un motor de escritura de novelas con IA
 
 > Nombre en clave: **Telar** (porque su trabajo es que ningún hilo se suelte).
+> **Versión 2**, revisada tras un premortem (§19).
 > Este plan está diseñado desde cero, sin leer el código, el SKILL.md ni la base de datos de SuperNarrative. La comparación entre ambos es el paso siguiente (§20).
 
 ---
@@ -19,7 +20,10 @@ De ahí salen las nueve decisiones que gobiernan el diseño:
 6. **Código para lo exacto, modelo para el juicio.** Fechas, distancias, quién está vivo, quién sabe qué: código. Si un diálogo suena falso o un giro es tramposo: modelo. Nunca regex para juzgar prosa, nunca el modelo para sumar días.
 7. **Quien escribe no evalúa.** Los evaluadores trabajan con contextos separados. El más importante es el **lector en frío**: solo conoce lo que un lector real conocería en ese punto.
 8. **Cada escena registra en qué hechos se apoyó.** Eso da un grafo de dependencias: si cambias algo del capítulo 3, sabes exactamente qué escenas se rompen.
-9. **El autor aprueba todo cambio de canon.** El sistema propone un diff con citas del texto como evidencia; nada entra sin verse.
+9. **El autor ve todo cambio de canon, pero solo decide lo que importa.** El diff llega ordenado por riesgo: arriba lo que contradice o cierra algo, abajo lo rutinario agrupado. Nada entra sin mostrarse; la atención del autor se gasta donde hay duda.
+10. **Cada pieza se gana el sitio contra una línea base.** La referencia es el modelo escribiendo solo con un esquema y los capítulos anteriores. Un componente que no mejora el resultado a ciegas frente a no tenerlo, se quita.
+11. **La prosa manda sobre los datos.** El escritor recibe sobre todo texto (lo anterior, pasajes ejemplares) y pocas restricciones duras. Los datos sirven para comprobar después, no para dictar antes.
+12. **La base de datos es un producto derivado.** La fuente de verdad son el manuscrito y los deltas aprobados, guardados como archivos de texto en git. El canon se reconstruye desde ellos en cualquier momento.
 
 Un límite honesto desde el principio: ningún sistema garantiza «100 %» por decreto. Lo que Telar garantiza es que **toda contradicción contra un hecho registrado es detectable por código**, y que la tasa de hechos que se escapan del registro **se mide** (§17) en lugar de suponerse.
 
@@ -75,6 +79,19 @@ Un hecho es una afirmación atómica:
 
 Los hechos nunca se sobrescriben: se **cierran** (fin de vigencia) y se abre otro. Así se puede preguntar «¿cómo era X en el capítulo 7 del libro 3?» y obtener una respuesta exacta.
 
+**Dos clases de hecho.** Un registro genérico de «sujeto · predicado · valor» acaba con el mismo dato bajo tres nombres distintos y los validadores dejan de ver las contradicciones. Por eso:
+
+- *Hechos tipados*: un vocabulario cerrado y pequeño de lo que el código comprueba de verdad (ubicación, vivo/muerto, posesión, parentesco, edad, rasgos físicos, conocimiento, tratamiento tú/usted entre cada par, quién conoce en persona a quién). Tablas propias, validación exacta.
+- *Hechos libres*: todo lo demás, en frase natural con su cita. No los valida el código; los usa el crítico de continuidad y la búsqueda.
+
+**Quién lo afirma.** Cada hecho registra su modo: lo afirma el narrador, lo dice un personaje (que puede mentir o equivocarse), es figurado, es sueño o es rumor. Solo lo afirmado por un narrador fiable entra como verdad; lo demás entra como *creencia* o *dicho* de alguien. Esto evita que una metáfora o una mentira acaben siendo canon.
+
+**Peso.** Cada hecho es *estructural* (si se rompe, el lector lo nota: una muerte, un secreto, un rasgo físico) o *ambiental* (el color de una cortina). Solo los estructurales bloquean y piden atención del autor; los ambientales se guardan y se consultan, sin ceremonia.
+
+**Tiempo con incertidumbre.** Las novelas dicen «unas semanas después». El tiempo de historia se guarda como intervalos y relaciones de orden (antes de, después de, durante), no como fechas obligatorias. El validador solo salta ante una imposibilidad real, no por falta de precisión. Orden narrativo y orden cronológico se registran por separado (analepsis, tramas paralelas).
+
+**Identidad.** «El viejo del puerto» del libro 1 puede resultar ser el padre de alguien en el libro 4. Las entidades se pueden fusionar y separar después, con todos sus hechos.
+
 ### 2.3 Eventos y causalidad
 Cada cosa que ocurre: cuándo (tiempo de historia), dónde, participantes, testigos, y **enlaces causales** (`causa → efecto`). El grafo causal permite auditar que la trama avanza por «por lo tanto» y «pero», no por «y entonces».
 
@@ -105,6 +122,12 @@ Archivos markdown, uno por escena, con cabecera (id, POV, tiempo, lugar). El tex
 ### 2.12 Dependencias
 Por cada escena: lista de hechos que se le dieron en el contexto y hechos que estableció. Es la tabla que hace posibles los retcons seguros (§13).
 
+### 2.13 Fuente de verdad y reconstrucción
+Cada escena aprobada deja dos archivos en git: el texto y su delta de canon (legible, en texto). La base SQLite se construye reproduciendo los deltas en orden. Consecuencias: las ramas «¿y si…?» funcionan con git normal, un cambio de esquema a mitad de serie no pone en riesgo nada, y un canon corrupto se regenera con un comando.
+
+### 2.14 Corrección del canon
+El canon tendrá errores. Corregir un hecho es una operación de primera clase (con análisis de impacto), y cada cierto número de capítulos se vuelve a extraer una muestra de escenas antiguas y se compara con lo registrado para medir cuánto error se ha acumulado.
+
 ---
 
 ## 3. Compilador de contexto
@@ -134,6 +157,9 @@ Reglas del compilador:
 - **Literal donde importa**: cualquier cosa que el texto vaya a citar o contradecir se entrega como cita, no como paráfrasis.
 - **Reproducible**: el paquete se guarda junto a la escena. Si algo sale mal, se puede ver exactamente qué sabía el escritor.
 - **Herramienta de consulta**: además del paquete, el escritor y los críticos pueden preguntar al canon en mitad del trabajo («¿de qué color era el coche de Marcos?») y recibir hecho + cita.
+- **Mayoría de prosa**: al menos la mitad del paquete es texto de novela (lo anterior y los pasajes ejemplares). Los datos van comprimidos y al final. Un paquete que parece un formulario produce escenas que parecen formularios.
+- **Recuperación después del borrador**: el plan no puede prever todo lo que el escritor mencionará. Tras el borrador, el código detecta cada entidad y cada referencia al pasado que aparece en el texto, trae su canon y lo coteja. Es la red contra lo que el modelo «recuerda» por su cuenta.
+- **Prefijo estable**: estilo, voz y resúmenes lejanos van primero y no cambian entre escenas del mismo capítulo, para reutilizar caché y bajar el coste.
 
 ---
 
@@ -147,13 +173,13 @@ contrato → compilar contexto → borrador → extraer deltas → verificar
                                               diff al autor → commit
 ```
 
-1. **Contrato.** POV, lugar, momento; qué quiere el POV y qué se lo impide; el **giro** (qué valor cambia: de esperanza a miedo, de confianza a sospecha); hilos que abre/avanza/cierra; hechos que debe establecer; qué se revela y a quién; emoción buscada en el lector; cómo termina (tipo de gancho); extensión; modo de prosa.
+1. **Contrato.** POV, lugar, momento; qué quiere el POV y qué se lo impide; el **giro** (qué valor cambia: de esperanza a miedo, de confianza a sospecha); hilos que abre/avanza/cierra; hechos que debe establecer; qué se revela y a quién; emoción buscada en el lector; cómo termina (tipo de gancho); extensión; modo de prosa. El contrato es **corto** (unas líneas) y distingue dos o tres obligaciones duras de lo que es solo intención. No toda escena lleva giro ni gancho: hay escenas de respiro, de vínculo y de atmósfera, y el contrato lo dice.
 2. **Compilación** (§3).
 3. **Borrador.** Para escenas ordinarias, uno. Para escenas clave (apertura, punto medio, clímax, finales de libro): varios borradores con enfoques distintos y un juez que elige o combina.
-4. **Extracción.** Un agente distinto lee la escena y propone deltas: hechos nuevos, cambios de estado, transferencias de conocimiento, movimientos de relación, hilos tocados, siembras. **Cada delta lleva la cita que lo justifica**; sin cita no se acepta.
+4. **Extracción.** Un agente distinto lee la escena y propone deltas: hechos nuevos, cambios de estado, transferencias de conocimiento, movimientos de relación, hilos tocados, siembras. **Cada delta lleva la cita que lo justifica**; sin cita no se acepta. En este paso se hace también la recuperación posterior al borrador (§3).
 5. **Verificación** (§12): validadores de código + críticos + lector en frío.
-6. **Revisión dirigida.** No se reescribe todo: cada problema lleva ubicación y propuesta; se corrige solo eso y se vuelve a verificar lo afectado.
-7. **Commit.** El autor ve el diff de canon (qué hechos entran, cuáles se cierran, qué hilos se mueven) y lo aprueba. Se regeneran los resúmenes derivados.
+6. **Revisión dirigida, con freno.** Un único editor reúne los hallazgos de todos los críticos, resuelve los que se contradicen y entrega como mucho tres cambios, además de lo que **no** hay que tocar porque funciona. Máximo dos rondas. La versión revisada se compara a ciegas con la anterior: si no es mejor, se conserva la anterior. Revisar por revisar lija la voz hasta dejarla plana.
+7. **Commit.** El autor ve el diff de canon ordenado por riesgo: primero lo estructural y lo que choca con algo, después lo ambiental agrupado en un bloque que se puede desplegar. Se puede revisar por escena o por capítulo. Se regeneran los resúmenes derivados.
 
 ---
 
@@ -174,6 +200,8 @@ contrato → compilar contexto → borrador → extraer deltas → verificar
 **Planificador o brújula.** Modo *arquitecto* (plan primero) y modo *descubrimiento* (se escribe y el sistema extrae el plan a posteriori, avisando de hilos abiertos y promesas contraídas). En ambos el canon se construye igual.
 
 **Replanificación.** Cuando lo escrito se desvía del plan (suele ser buena señal), el arquitecto recalcula lo que queda: qué escenas futuras dependen de lo que cambió y qué siembras faltan.
+
+**El final de la serie existe antes de congelar el libro 1.** Las series largas mueren por promesas del primer libro que luego no se pueden pagar. Por eso hay una *espina de serie* (final provisional, respuesta a cada misterio mayor, destino de cada protagonista) desde el principio, aunque cambie. Y antes de congelar un libro se pasa una **auditoría de deuda**: cada hilo que queda abierto necesita al menos una resolución viable escrita; si no la tiene, o se cierra en este libro o se reescribe la promesa mientras todavía se puede.
 
 ---
 
@@ -257,6 +285,8 @@ Un estilo no es una etiqueta («estilo noir»); es un objeto con tres partes:
 
 **Anti-prosa de IA.** Lista viva de tics de modelo (tríadas, «no era X, era Y», cierres sentenciosos, corazones que laten con fuerza, «algo cambió en su mirada», párrafos todos del mismo tamaño) más la lista de desgaste del propio manuscrito. El autor puede añadir sus propias manías y los pasajes que le han gustado se convierten en nuevos ejemplares: el estilo **aprende de sus correcciones**.
 
+**Los ejemplares no se copian.** El riesgo de guiar con ejemplos es que el texto herede sus frases e imágenes. El código mide el solapamiento de cada escena con los pasajes ejemplares, los ejemplares rotan, y a medida que el libro avanza se sustituyen por pasajes aprobados del propio manuscrito. Los parámetros medibles sirven de alarma de deriva, no de definición del estilo: igualar la longitud media de frase no es tener voz.
+
 **Idioma.** Cada idioma es un paquete (tipografía, convenciones de diálogo, tics propios del idioma). El español es ciudadano de primera, no una traducción del inglés.
 
 ---
@@ -289,6 +319,10 @@ Una novela engancha cuando el lector tiene **preguntas que necesita responder y 
 
 **Lector en frío.** Agente que lee el capítulo sabiendo solo lo que sabría un lector (resumen de lo leído, nunca el plan). Devuelve: qué preguntas tiene, qué predice, dónde se aburrió, dónde se confundió, qué sintió, y **si pasaría la página y por qué**. Sus respuestas alimentan el modelo de lector. Variantes: lector del género, lector impaciente, lector que odia los tópicos.
 
+**El lector en frío es un modelo, no un lector.** Tiende a decir que sí a todo y a premiar la fórmula. Tres defensas: (1) se le piden juicios comparativos («¿cuál de estas dos versiones te hace seguir?») y predicciones comprobables, no notas absolutas; (2) se calibra con capítulos reales buenos y flojos, y si no los distingue no se le hace caso; (3) se mide cuánto coincide con las reacciones del autor y de lectores humanos de prueba, que son la única verdad de fondo. Cada cierto número de capítulos, el sistema pide una lectura humana.
+
+**Perfil de enganche por libro.** Las mecánicas de esta sección son diagnósticos, no obligaciones. Un thriller y una novela literaria no se leen igual: cada libro define qué mecánicas usa y con qué intensidad. Tensión perpetua y un cliffhanger por capítulo agotan y huelen a truco. Y el apego va primero: el arranque del libro se evalúa sobre todo por si el lector quiere a alguien, no por cuántas preguntas hay abiertas.
+
 Engancha de forma honesta: se paga lo que se promete. El registro de promesas existe precisamente para que no haya cebos sin recompensa.
 
 ---
@@ -316,6 +350,8 @@ Engancha de forma honesta: se paga lo que se promete. El registro de promesas ex
 **Gravedad:** bloqueante (contradice el canon) / importante (debilita) / nota. Los bloqueantes impiden el commit.
 
 **Contra los falsos positivos:** cada hallazgo de un crítico debe citar el texto y el hecho del canon que choca; un segundo paso intenta refutarlo antes de enseñárselo al autor.
+
+**Proporcional al riesgo.** No todas las escenas pasan por todos los críticos. Los validadores de código corren siempre (son gratis). Los críticos con juicio corren por capítulo, salvo en escenas clave, y cada libro tiene un presupuesto de coste por mil palabras que el sistema respeta y muestra.
 
 ---
 
@@ -356,7 +392,8 @@ Engancha de forma honesta: se paga lo que se promete. El registro de promesas ex
 
 | Pieza | Elección | Por qué |
 |---|---|---|
-| Canon | SQLite, un archivo por serie | Portátil, transaccional, consultas temporales exactas, sin servidor |
+| Fuente de verdad | Manuscrito + deltas en texto, en git | Diffs, ramas y fusiones con herramientas normales; sobrevive a cambios de esquema |
+| Canon consultable | SQLite, reconstruible desde los deltas | Consultas temporales exactas, sin servidor, desechable |
 | Texto completo | FTS5 | Búsqueda literal de citas |
 | Semántica | sqlite-vec (opcional) | Complemento, no base |
 | Manuscrito | Markdown por escena + git | Legible, versionable, editable a mano |
@@ -374,6 +411,12 @@ Comandos principales: `nuevo`, `planificar`, `contrato`, `contexto`, `escribir`,
 
 No se declara «no se pierde nunca»; se mide.
 
+- **Línea base.** La misma novela corta escrita por el modelo solo (esquema + capítulos anteriores) y por Telar, comparadas a ciegas por el autor. Es la prueba que decide si el proyecto tiene sentido.
+- **Ablación.** Cada componente se apaga y se compara. Lo que no aporta, se elimina.
+- **Falsas alarmas.** Cuántos avisos de los validadores y críticos eran erróneos. Un sistema que grita por todo se acaba ignorando.
+- **Coste y tiempo** por mil palabras aprobadas.
+- **Carga del autor.** Minutos de atención por capítulo y porcentaje de diffs aprobados sin leer (si sube, la revisión se ha vuelto un trámite).
+
 - **Errores sembrados.** Se inyectan contradicciones a propósito en escenas (color de ojos, muerto que reaparece, conocimiento imposible, viaje imposible) y se mide qué porcentaje se detecta. Objetivo: 100 % en hechos registrados, >90 % en implícitos.
 - **Cobertura del extractor.** Sobre capítulos anotados a mano, qué fracción de hechos captura. Es el número que limita todo lo demás.
 - **Examen de canon.** Preguntas de memoria sobre la serie («¿dónde estaba X en el libro 3, capítulo 12?») respondidas vía canon.
@@ -386,28 +429,50 @@ No se declara «no se pierde nunca»; se mide.
 
 ## 18. Hoja de ruta
 
+El orden cambia respecto a la primera versión: en vez de construir por capas y escribir al final, se escribe desde el primer día.
+
 | Fase | Entrega | Criterio de hecho |
 |---|---|---|
-| 1 · Canon | Esquema, registro temporal, consultas, diffs, importador | Examen de canon aprobado sobre un libro importado |
-| 2 · Contexto y ciclo | Compilador, contrato, escritor, extractor con citas, commit | Escribir 10 escenas seguidas sin intervención manual en el canon |
-| 3 · Verificación | Validadores de código, crítico de continuidad, batería de errores sembrados | Detección según objetivos de §17 |
-| 4 · Estilo | Perfiles, destilación, deriva, anti-prosa de IA, paquete de español | El autor distingue a ciegas tres estilos distintos sobre la misma escena |
-| 5 · Personaje, emoción y diálogo | Fichas profundas, estado emocional, relaciones, huellas de voz, prueba ciega | Prueba ciega de voz superada en reparto de 6+ |
-| 6 · Adicción | Hilos y promesas, modelo de lector, lector en frío, curva de tensión | Calibración contra capítulos de referencia |
-| 7 · Planificación y revisión | Arquitecto, plantillas, replanificación, análisis de impacto, lectura editorial | Retcon de un hecho del cap. 3 propagado sin restos |
-| 8 · Serie | Instantáneas, hilos de serie, congelación, prueba de estrés | Serie sintética de 10 libros sin degradación |
+| 0 · Línea base | El modelo solo escribe una novela corta (~30.000 palabras) con esquema y capítulos anteriores. Se anota dónde falla de verdad | Lista real de fallos, que ordena todo lo demás |
+| 1 · Corte vertical | Versión mínima de todo: hechos tipados básicos, paquete de contexto, extractor con citas, cinco validadores, lector en frío, deltas en git | La misma novela corta, escrita con Telar, gana a ciegas a la línea base |
+| 2 · Canon y verificación | Vocabulario tipado completo, tiempo con incertidumbre, recuperación tras borrador, corrección de canon, errores sembrados | Detección según §17 con pocas falsas alarmas |
+| 3 · Estilo y voz | Perfiles, destilación, control de deriva y de solapamiento, paquete de español | El autor distingue a ciegas tres estilos sobre la misma escena |
+| 4 · Personaje, emoción y diálogo | Fichas profundas, estado emocional, relaciones, huellas de voz | Prueba ciega de voz superada con un reparto de 6 o más |
+| 5 · Enganche | Hilos y promesas, modelo de lector, calibración del lector en frío con lectores humanos | El lector en frío distingue capítulos buenos de flojos y coincide con el autor |
+| 6 · Planificación y revisión | Arquitecto, espina de serie, auditoría de deuda, análisis de impacto, lectura editorial | Retcon de un hecho del capítulo 3 propagado sin restos |
+| 7 · Serie | Instantáneas, congelación, hilos de serie, prueba de estrés | Serie sintética de 10 libros sin degradación ni aumento de coste por escena |
 
-Las fases 1–3 son los cimientos y no se negocian; a partir de ahí cada fase aporta valor por separado.
+Reglas de la hoja de ruta: cada fase termina con texto de novela escrito y comparado, no con una demo; cada componente entra por ablación; y si la fase 1 no gana a la línea base, se para y se replantea antes de construir nada más.
 
 ---
 
-## 19. Riesgos
+## 19. Premortem
 
-- **El extractor es el eslabón débil.** Un hecho que no se registra no se puede proteger. Mitigación: citas obligatorias, medición de cobertura, crítico de continuidad con acceso al texto completo como segunda red.
-- **Burocracia.** Demasiado proceso mata la prosa. Mitigación: contratos cortos, verificación proporcional a la importancia de la escena, niveles de autonomía.
-- **Prosa optimizada para métricas.** Si se escribe para pasar comprobaciones, sale plana. Mitigación: las métricas avisan, no puntúan; el juicio final es del lector en frío y del autor.
-- **Coste.** Varios agentes por escena. Mitigación: modelos baratos para extracción, críticos en paralelo, multi-borrador solo en escenas clave.
-- **Sobreplanificación.** El plan no puede asfixiar lo que la escritura descubre. Mitigación: el plan es mutable por diseño y la replanificación es barata.
+Ejercicio: estamos a finales de 2027 y Telar ha fracasado. Estas son las causas más probables, ordenadas por lo que más daño haría, y lo que cambió en el plan por cada una.
+
+| # | Cómo fracasa | Por qué pasaría | Cambio en el plan |
+|---|---|---|---|
+| 1 | **La prosa sale peor que la del modelo a solas.** Escenas correctas y muertas | Contratos detallados y 35k de datos convierten escribir en rellenar un formulario; todas las escenas con la misma forma | Principio 11; contrato corto con pocas obligaciones duras; paquete con mayoría de prosa; escenas sin giro permitidas (§3, §4) |
+| 2 | **Se construye durante meses y nunca se comprueba que mejora nada** | Hoja de ruta por capas, con la escritura al final | Línea base y corte vertical primero; ablación; criterio de parada (§17, §18) |
+| 3 | **El canon se llena de hechos falsos** | El extractor toma metáforas, mentiras de personajes, sueños y rumores por verdad; después el sistema corrige texto correcto o alimenta errores | Modo de afirmación en cada hecho; corrección de canon como operación normal; reextracción por muestreo (§2.2, §2.14) |
+| 4 | **El autor aprueba diffs sin leer** | Decenas de deltas por escena durante miles de escenas | Peso estructural/ambiental; diff ordenado por riesgo; revisión por capítulo; se mide la carga del autor (§0.9, §4, §17) |
+| 5 | **Los validadores no ven contradicciones evidentes** | El mismo dato guardado bajo predicados distintos; entidades duplicadas | Vocabulario tipado cerrado para lo que valida el código; fusión de entidades (§2.2) |
+| 6 | **El escritor inventa pasado que no estaba en el paquete** | La selección depende del plan y el modelo no sabe lo que no sabe, así que no consulta | Recuperación y cotejo después del borrador (§3) |
+| 7 | **La línea temporal da falsas alarmas constantes** | Se exigían fechas exactas a un texto que dice «semanas después» | Intervalos y relaciones de orden; orden narrativo separado del cronológico (§2.2) |
+| 8 | **El lector en frío lo aprueba todo** | Los modelos juzgan con benevolencia y premian la fórmula; no hay verdad de fondo | Juicios comparativos, calibración, contraste con lectores humanos (§11) |
+| 9 | **Las novelas enganchan igual y cansan igual** | Las mecánicas de adicción aplicadas como reglas | Perfil de enganche por libro; diagnósticos, no obligaciones; apego primero (§11) |
+| 10 | **Cada revisión empeora el texto** | Críticos que se contradicen, rondas sin fin, voz lijada | Editor único, máximo tres cambios y dos rondas, comparación a ciegas con la versión anterior (§4) |
+| 11 | **La serie se rompe en el libro 6** | Promesas del libro 1 imposibles de pagar, ya publicadas | Espina de serie desde el inicio; auditoría de deuda antes de congelar (§5) |
+| 12 | **Cuesta demasiado y va demasiado lento** | Siete agentes por escena en más de mil escenas | Verificación proporcional, críticos por capítulo, prefijo en caché, presupuesto visible (§3, §12, §17) |
+| 13 | **El estilo es una copia de sus ejemplos** | El modelo hereda frases e imágenes de los pasajes ejemplares | Control de solapamiento, rotación, ejemplares tomados del propio manuscrito (§10) |
+| 14 | **Un cambio de esquema o un archivo dañado se lleva el canon** | Proyecto de años sobre un binario | La base es derivada; se reconstruye desde deltas en git (§2.13) |
+| 15 | **El canon pierde lo que no es un «hecho»** | Tratamiento tú/usted, quién se conoce en persona, bromas internas | Tú/usted y «se conocen» pasan a hechos tipados; el resto, a hechos libres con cita (§2.2) |
+
+**Lo que el premortem no resuelve:**
+
+- El extractor seguirá fallando en lo implícito. Se mide y se acota, no desaparece.
+- El gusto no se automatiza. El lector en frío calibrado es mejor que nada, pero la decisión de si una novela es buena sigue siendo humana, y el plan depende de que el autor y algunos lectores de prueba lean de verdad.
+- La línea base puede ganar. Si un modelo actual con buen esquema y contexto largo ya escribe una novela corta mejor que con todo este andamiaje, la conclusión correcta sería quedarse solo con canon, verificación y promesas, y soltar el resto. La fase 1 existe para saberlo pronto.
 
 ---
 
