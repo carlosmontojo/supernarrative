@@ -1,0 +1,36 @@
+{
+  "pasaria_pagina": true,
+  "por_que": "Quiero ver a Irene ponerle la hoja delante a Marcos y que él ya no pueda hablarle de la marea; sigo por esa conversación, no por el misterio de la carta, que se me ha resuelto demasiado pronto.",
+  "preguntas": [
+    "¿Qué nombre es el que Lucía no quiere dar: el de quien mató al padre, el del padre vivo, el de otro hombre?",
+    "¿Qué sabe Marcos y por qué lleva años preguntándole a Irene por todo menos por eso?",
+    "Si no se ahogó, ¿qué le pasó al padre? ¿Está vivo?",
+    "¿Qué le contó exactamente la madre a Lucía, y dónde está la madre?",
+    "¿Por qué Lucía habla ahora y no hace veinte años? ¿Solo porque se muere?",
+    "¿Qué abre la llave de bronce y qué es «lo de abajo» que hay que amarrar?"
+  ],
+  "predicciones": [
+    "Marcos es el padre de Irene: «el padre de Irene Valcárcel no se ahogó» significa que el ahogado no era su padre. Por eso pregunta tanto por ella y por eso se le fue la costura.",
+    "Si no es eso, Marcos estaba allí el día que desapareció el padre y la cojera le viene de aquello.",
+    "Irene no llegará a tiempo: Lucía morirá antes de que suba con la respuesta, o la marea viva del jueves lo estropeará todo.",
+    "Marcos volverá a escurrirse la primera vez y hará falta algo más que la hoja."
+  ],
+  "aburrimiento": [
+    "La escalera de la escuela tenía diecinueve escalones y el undécimo cedía."
+  ],
+  "confusion": [
+    "«El nombre no lo es. No me corresponde a mí dártelo.» — ¿El nombre de quién? No sé si habla de un culpable, del padre de verdad o de otra persona. Supongo que es a propósito, pero me quedé parado releyendo la frase anterior para ver si se me había escapado algo.",
+    "«Me llevó una tarde entera hacer esas mayúsculas: cuarenta años enseñando caligrafía para acabar escondiendo la letra.» — No entiendo para qué esconde la letra si contaba con que Irene llegara hasta su cama y lo confiesa en la segunda frase. Explica por qué lo mandó por escrito, no por qué anónimo.",
+    "«En el estanco le dijeron que lacre no, que eso no lo había pedido nadie desde que cerró la escuela.» — El salto del estanco a la alcoba de Lucía es de una línea; tardé un momento en entender que la escuela es su casa y que ella es la maestra."
+  ],
+  "emocion": "Ternura por la vieja, más de la que esperaba, y un punto de fastidio: en cuanto Irene dice «pues dígamelo» supe que venía la tos y que no me lo iban a decir. Lo de «yo no llego a la primavera» me tocó porque lo dice sin pena.",
+  "tension": 6,
+  "apego": {
+    "Irene": 4,
+    "Lucía": 4,
+    "Marcos": 3,
+    "Tomás": 2
+  },
+  "sobra": "La tos justo cuando toca hablar: es el truco de siempre para aplazar la respuesta y se nota la mano del autor. También el acertijo de «al que cojea»: yo ya sabía que era Marcos desde que se levantó cargando en una pierna, e Irene también, así que el rodeo no esconde nada. Y la tercera escena seguida que abre contando algo (escalones, norays, escalones) y la tercera vez que se limpia las manos: ya lo veo como manía de quien escribe, no de ella.",
+  "frase": "En este pueblo cojea uno. Los demás andan mal."
+}
