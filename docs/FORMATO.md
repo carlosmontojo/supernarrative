@@ -190,3 +190,5 @@ Los pasajes ejemplares van en `estilo/ejemplares/*.md`. `parametros` son alarmas
 - **Ids.** El paquete de contexto muestra el id de cada entidad entre acentos graves y termina con un índice de entidades. `telar consultar entidades [texto]` lista todas; `telar consultar hilos`, todos los hilos.
 - **`t_fin`.** Tiempo de historia al acabar la escena, en días: una hora son 0.04.
 - **Campos de texto libre.** `mecanismo`, `clase_hilo`, `descripcion` y las claves de `ficha` no tienen vocabulario cerrado.
+
+**¿Y lo que un personaje sabía de antes?** Los datos visibles de alguien (físico, oficio, rasgos, dónde vive, si está vivo) se dan por sabidos por todos y no hace falta declararlos. Un secreto que un personaje ya conocía antes de la escena va al canon base (`saben` en el hecho), no al delta de la escena. Que el lector **sospeche** un hecho de `no_revelar` se registra con `nivel: sospecha` y no bloquea; solo bloquea `sabe`.

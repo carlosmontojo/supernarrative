@@ -1,0 +1,590 @@
+{
+  "escena": "L01-E003",
+  "resumen": "En el estanco dicen a Irene que nadie pide lacre desde que cerró la escuela, y ella sube a casa de Lucía, que está en cama. Ve la costra roja en el dorso de la cuchara del jarabe, deja el sobre encima de la colcha y la maestra admite que escribió la carta y la hizo dejar en la capitanía; sabe quién es el padre porque se lo contó la madre de Irene, pero no da el nombre: eso le toca «al que cojea», y en el pueblo cojea uno. Lucía, que dice no llegar a la primavera, le arranca una promesa con día: Irene irá a enseñarle la carta a ese hombre antes del jueves.",
+  "meta": {
+    "tension": 6,
+    "tipo": "vinculo",
+    "gancho": "promesa",
+    "t_fin": 2.05
+  },
+  "presentes": [
+    "irene",
+    "lucia"
+  ],
+  "ops": [
+    {
+      "tipo": "hecho",
+      "ref": "estanco-escuela",
+      "sujeto": "estanco",
+      "atributo": "lacre",
+      "valor": "En el estanco dicen a Irene que lacre no hay y que nadie lo ha pedido desde que cerró la escuela",
+      "peso": "estructural",
+      "saben": [
+        "irene"
+      ],
+      "cita": "En el estanco le dijeron que lacre no, que eso no lo había pedido nadie desde que cerró la escuela."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "casa-lucia",
+      "valor": "La escalera de la escuela, por la que se sube a casa de Lucía, tiene diecinueve escalones y el undécimo cede",
+      "peso": "ambiental",
+      "saben": [
+        "irene"
+      ],
+      "cita": "La escalera de la escuela tenía diecinueve escalones y el undécimo cedía."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "lucia-ampolla",
+      "sujeto": "lucia",
+      "atributo": "ampolla",
+      "valor": "Lucía tiene una ampolla ya seca en la yema de un pulgar",
+      "peso": "estructural",
+      "saben": [
+        "irene",
+        "lucia"
+      ],
+      "cita": "En la yema del pulgar tenía una ampolla ya seca."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "cuchara-lacre",
+      "sujeto": "carta",
+      "atributo": "sello",
+      "valor": "La cuchara de la mesilla de Lucía tiene por detrás, en lo liso, una costra roja; Lucía admite que con esa no se toma el jarabe",
+      "peso": "estructural",
+      "saben": [
+        "irene",
+        "lucia"
+      ],
+      "cita": "Por detrás, en lo liso, quedaba una costra roja.\n\n—Con esto no se toma el jarabe.\n\n—Con esa, no."
+    },
+    {
+      "tipo": "evento",
+      "ref": "ev-admite",
+      "descripcion": "Irene deja el sobre con el lacre partido encima de la colcha de Lucía y le pregunta si lo escribió ella; Lucía admite que escribió la carta y el sobre",
+      "participantes": [
+        "irene",
+        "lucia"
+      ],
+      "testigos": [],
+      "lugar": "casa-lucia",
+      "cita": "Irene sacó el sobre y lo dejó encima de la colcha, con el lacre partido hacia arriba. La mano de Lucía se paró."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "lucia-mayusculas",
+      "sujeto": "lucia",
+      "valor": "Lucía dice que tardó una tarde entera en hacer las mayúsculas del sobre para esconder su letra, después de cuarenta años enseñando caligrafía",
+      "modo": "personaje:lucia",
+      "peso": "estructural",
+      "cita": "Me llevó una tarde entera hacer esas mayúsculas: cuarenta años enseñando caligrafía para acabar escondiendo la letra."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "lucia-por-escrito",
+      "sujeto": "lucia",
+      "valor": "Lucía dice que no mandó llamar a Irene porque ella se habría quedado de pie dejándola hablar del tiempo: a Irene las cosas hay que dárselas por escrito y sin nadie delante",
+      "modo": "personaje:lucia",
+      "peso": "ambiental",
+      "cita": "A ti las cosas hay que dártelas por escrito y sin nadie delante."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "lucia-recadera",
+      "sujeto": "carta",
+      "atributo": "envio",
+      "valor": "Lucía dice que el sobre lo bajó a la capitanía quien le sube la leche, que no pregunta; le dio dos monedas, una para dejarla encima del sobre",
+      "modo": "personaje:lucia",
+      "peso": "estructural",
+      "cita": "—Tengo quien me sube la leche y no pregunta. Le di dos monedas. Una era para dejarla encima."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "lucia-sabe-lo-demas",
+      "sujeto": "lucia",
+      "valor": "Lucía dice que sabe «lo demás» sobre el padre de Irene porque la madre de Irene se lo contó, por tener que contárselo a alguien",
+      "modo": "personaje:lucia",
+      "peso": "estructural",
+      "cita": "—Tu madre me lo contó porque a alguien tenía que contárselo —dijo Lucía—."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "al-que-cojea",
+      "sujeto": "lucia",
+      "valor": "Lucía dice que lo de que no se ahogó es cosa suya y por eso lo escribió, pero que el nombre no le corresponde a ella darlo: le corresponde «al que cojea», y en el pueblo cojea uno solo",
+      "modo": "personaje:lucia",
+      "peso": "estructural",
+      "cita": "El nombre no lo es. No me corresponde a mí dártelo.\n\n—¿Y a quién le corresponde?\n\n—Al que cojea."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "lucia-consejo",
+      "sujeto": "lucia",
+      "valor": "Lucía dice que del lacre él no tiene nada que decir, y aconseja a Irene enseñarle lo de dentro del sobre y preguntarle con la carta puesta encima, como ha hecho con ella",
+      "modo": "personaje:lucia",
+      "peso": "estructural",
+      "cita": "Del lacre no es él quien tiene que hablar. —Lucía empujó el sobre hacia ella con dos dedos—. Enséñale lo de dentro. Y pregúntale como me has preguntado a mí, con la cosa puesta encima."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "lucia",
+      "valor": "A Lucía le da un acceso de tos; la mano con que coge el vaso pesa poco y apenas bebe",
+      "peso": "ambiental",
+      "saben": [
+        "irene"
+      ],
+      "cita": "Fue una tos corta, que le movió las almohadas, y después otra que no acababa."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "lucia-primavera",
+      "sujeto": "lucia",
+      "valor": "Lucía dice que no llega a la primavera y que quiere estar allí cuando Irene suba con lo que él le conteste; por eso Irene tiene que ir pronto",
+      "modo": "personaje:lucia",
+      "peso": "estructural",
+      "cita": "Yo no llego a la primavera. No me mires así, que lo digo como se dice una fecha. Quiero estar aquí cuando subas con lo que él te conteste, y para eso tienes que ir pronto."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "promesa-jueves",
+      "sujeto": "irene",
+      "atributo": "promesa",
+      "valor": "Irene promete a Lucía que irá a preguntarle al que cojea antes del jueves",
+      "modo": "personaje:irene",
+      "peso": "estructural",
+      "cita": "—Voy antes del jueves. Se lo prometo."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "irene",
+      "atributo": "objetivo",
+      "valor": "ir antes del jueves a enseñarle la carta al que cojea y volver a Lucía con lo que conteste",
+      "peso": "estructural",
+      "cita": "—Voy antes del jueves. Se lo prometo."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "carta",
+      "atributo": "portador",
+      "valor": "irene",
+      "peso": "estructural",
+      "cita": "Irene recogió el sobre. Lo guardó junto a la llave y no retiró la mano del bolsillo."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "ventana-caseta",
+      "sujeto": "casa-lucia",
+      "valor": "Desde la ventana de la alcoba de Lucía se ve el final del muelle y el tejado de la caseta, al que le faltan tejas",
+      "peso": "ambiental",
+      "saben": [
+        "irene",
+        "lucia"
+      ],
+      "cita": "Por la ventana se veía un trozo de muelle, el del final, y el tejado de la caseta."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "cuchara-lavada",
+      "sujeto": "irene",
+      "valor": "Irene se lleva a la cocina la cuchara manchada de rojo y, con el agua corriendo, manda a Lucía tomarse el jarabe con otra",
+      "peso": "estructural",
+      "saben": [
+        "irene",
+        "lucia"
+      ],
+      "cita": "Luego cogió la cuchara de la mesilla y se la llevó a la cocina.\n\n—Y usted se toma el jarabe —dijo desde allí, por encima del agua—. Con otra."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "base/01-mundo#20",
+      "nivel": "parcial",
+      "detalle": "La ve en cama, con tos y sin fuerza en la mano, y le oye decir que no llega a la primavera; el texto no dice desde cuándo no se levanta",
+      "cita": "Estaba en la cama, con tres almohadas a la espalda y la colcha subida hasta el pecho."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lector",
+      "hecho": "base/01-mundo#20",
+      "nivel": "parcial",
+      "detalle": "Lucía está en cama, tose y dice que no llega a la primavera; no se dice que sea del pecho ni desde el otoño",
+      "cita": "Estaba en la cama, con tres almohadas a la espalda y la colcha subida hasta el pecho."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "f-lacre",
+      "nivel": "parcial",
+      "detalle": "Sabe por el estanco que el lacre se pedía cuando había escuela y ve la costra roja en la cuchara de Lucía; de la barra que Lucía conserva no se dice nada",
+      "cita": "Irene cogió la cuchara y le dio la vuelta. Por detrás, en lo liso, quedaba una costra roja."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lector",
+      "hecho": "f-lacre",
+      "nivel": "parcial",
+      "detalle": "El lacre se asocia a la escuela y Lucía selló el sobre aplastándolo con la cuchara; no se menciona la barra",
+      "cita": "Irene cogió la cuchara y le dio la vuelta. Por detrás, en lo liso, quedaba una costra roja."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "f-autora",
+      "nivel": "sabe",
+      "fuente": "lucia",
+      "cita": "—La escribí. La carta es femenina, Irene. Y el sobre también lo escribí yo."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lector",
+      "hecho": "f-autora",
+      "nivel": "sabe",
+      "cita": "—La escribí. La carta es femenina, Irene. Y el sobre también lo escribí yo."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "L01-E001#3",
+      "nivel": "parcial",
+      "fuente": "irene",
+      "detalle": "Se entera de que el sobre llegó a manos de Irene y de que ella rompió el lacre; no consta que sepa que lo subió Tomás",
+      "cita": "—Así que llegó. No las tenía todas conmigo.\n\n—Llegó."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "L01-E001#5",
+      "nivel": "sabe",
+      "detalle": "Lo sabe desde antes de la escena: la línea la escribió ella",
+      "cita": "—Dice lo que yo puedo decir, aunque no lo firmara."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "L01-E001#6",
+      "nivel": "sabe",
+      "detalle": "Lo sabe desde antes de la escena: fue ella quien no la firmó",
+      "cita": "—Dice lo que yo puedo decir, aunque no lo firmara."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "L01-E001#9",
+      "nivel": "sabe",
+      "detalle": "Lo sabe desde antes de la escena: las mayúsculas las hizo ella para esconder la letra",
+      "cita": "Me llevó una tarde entera hacer esas mayúsculas"
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "L01-E001#12",
+      "nivel": "parcial",
+      "detalle": "Sabe, porque lo dispuso ella, que el sobre debía quedar en la capitanía con una moneda encima; no consta que sepa que lo encontró Tomás",
+      "cita": "Le di dos monedas. Una era para dejarla encima."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "base/01-mundo#18",
+      "nivel": "sabe",
+      "detalle": "La escena da por sabido que Irene sabe quién es el único que cojea en el pueblo; del lado y del accidente no se dice nada",
+      "cita": "—A ese ya le he preguntado."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "base/01-mundo#18",
+      "nivel": "sabe",
+      "detalle": "La escena da por sabido que Lucía sabe que él cojea; del lado y del accidente no se dice nada",
+      "cita": "—No. En este pueblo cojea uno. Los demás andan mal."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lector",
+      "hecho": "base/01-mundo#18",
+      "nivel": "parcial",
+      "detalle": "El lector deduce que el que cojea es el hombre del muelle porque Irene dice que ya le enseñó el lacre y él le habló de la marea; no se le nombra ni se dice de qué pierna",
+      "cita": "—A ese ya le he preguntado. Le enseñé el lacre y me habló de la marea."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "L01-E002#2",
+      "nivel": "parcial",
+      "fuente": "irene",
+      "detalle": "Sabe que Irene ya le enseñó el lacre (no lo de dentro) y que él contestó hablando de la marea",
+      "cita": "—A ese ya le he preguntado. Le enseñé el lacre y me habló de la marea."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "f-padre",
+      "nivel": "parcial",
+      "fuente": "lucia",
+      "detalle": "Ya no cree que su padre se ahogara: Lucía se lo confirma y dice saber el resto por su madre. Sabe que el nombre tiene que dárselo el que cojea, al que ya preguntó por el lacre. El texto no dice que Irene entienda que el padre es él",
+      "cita": "Que no se ahogó es cosa mía, y por eso te la he escrito. El nombre no lo es."
+    },
+    {
+      "tipo": "relacion",
+      "de": "irene",
+      "a": "lucia",
+      "dim": {
+        "deuda": 3
+      },
+      "nota": "Le debe una promesa con día: volver con la respuesta antes de que Lucía muera",
+      "cita": "—Voy antes del jueves. Se lo prometo."
+    },
+    {
+      "tipo": "movimiento",
+      "hilo": "h-carta",
+      "mov": "resolver",
+      "descripcion": "Lucía admite que escribió la carta y el sobre, que la selló ella y que la hizo dejar en la capitanía con una moneda encima",
+      "cita": "—La escribí. La carta es femenina, Irene. Y el sobre también lo escribí yo."
+    },
+    {
+      "tipo": "movimiento",
+      "hilo": "h-padre",
+      "mov": "casi_revelar",
+      "descripcion": "Lucía sabe quién es el padre porque se lo contó la madre de Irene, pero no da el nombre: remite a Irene «al que cojea», el único que cojea en el pueblo, al que Irene ya preguntó por el lacre",
+      "cita": "—¿Y a quién le corresponde?\n\n—Al que cojea."
+    },
+    {
+      "tipo": "hilo",
+      "id": "h-jueves",
+      "nombre": "¿Cumplirá Irene lo prometido a Lucía antes del jueves?",
+      "clase_hilo": "promesa",
+      "escala": "libro",
+      "estado": "abierto",
+      "intensidad": 6,
+      "descripcion": "Irene ha prometido ir antes del jueves a enseñarle la carta al que cojea; Lucía, que dice no llegar a la primavera, quiere estar viva cuando vuelva con la respuesta"
+    },
+    {
+      "tipo": "movimiento",
+      "hilo": "h-jueves",
+      "mov": "plantar",
+      "descripcion": "Lucía no acepta un «iré»: exige sujeto y día, e Irene promete ir antes del jueves",
+      "cita": "—Eso no es prometer. Prometer lleva sujeto y lleva día."
+    },
+    {
+      "tipo": "cosecha",
+      "pista": "p-lacre",
+      "cita": "En el estanco le dijeron que lacre no, que eso no lo había pedido nadie desde que cerró la escuela."
+    },
+    {
+      "tipo": "cosecha",
+      "pista": "p-papel",
+      "cita": "Me llevó una tarde entera hacer esas mayúsculas: cuarenta años enseñando caligrafía para acabar escondiendo la letra."
+    },
+    {
+      "tipo": "cosecha",
+      "pista": "p-moneda",
+      "cita": "Le di dos monedas. Una era para dejarla encima."
+    },
+    {
+      "tipo": "pista",
+      "id": "p-cojea",
+      "hilo": "h-padre",
+      "descripcion": "Lucía dice que el nombre del padre le corresponde darlo «al que cojea» y que en el pueblo cojea uno; Irene contesta que a ese ya le preguntó y le habló de la marea",
+      "sutileza": 2,
+      "mecanismo": "dialogo",
+      "clase_pista": "verdadera",
+      "cita": "—No. En este pueblo cojea uno. Los demás andan mal."
+    },
+    {
+      "tipo": "pista",
+      "id": "p-ventana",
+      "hilo": "h-padre",
+      "descripcion": "Desde la alcoba de Lucía se ve el final del muelle y el tejado de la caseta; Irene lo mira justo antes de prometer",
+      "sutileza": 7,
+      "mecanismo": "ambiente",
+      "clase_pista": "verdadera",
+      "cita": "Por la ventana se veía un trozo de muelle, el del final, y el tejado de la caseta."
+    }
+  ],
+  "usa": [
+    {
+      "tipo": "objeto",
+      "quien": "irene",
+      "objeto": "carta",
+      "cita": "Irene sacó el sobre y lo dejó encima de la colcha"
+    },
+    {
+      "tipo": "objeto",
+      "quien": "irene",
+      "objeto": "llave",
+      "cita": "Lo guardó junto a la llave"
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "L01-E002#22",
+      "cita": "En el estanco le dijeron que lacre no"
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "L01-E001#7",
+      "cita": "Por detrás, en lo liso, quedaba una costra roja."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "f-lacre",
+      "cita": "—Con esto no se toma el jarabe."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "f-autora",
+      "cita": "—Llegó. ¿Lo escribió usted?"
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "L01-E001#12",
+      "cita": "—Desde esa cama no se llega a la capitanía."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "base/01-mundo#20",
+      "cita": "—Desde esa cama no se llega a la capitanía."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "L01-E001#5",
+      "cita": "—Dice que no se ahogó."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "base/01-mundo#18",
+      "cita": "—A ese ya le he preguntado."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "L01-E002#2",
+      "cita": "Le enseñé el lacre y me habló de la marea."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "L01-E002#15",
+      "cita": "—Voy antes del jueves."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "f-autora",
+      "cita": "—La escribí."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "f-lacre",
+      "cita": "—Con esa, no."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "L01-E001#9",
+      "cita": "Me llevó una tarde entera hacer esas mayúsculas"
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "L01-E001#12",
+      "cita": "Una era para dejarla encima."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "L01-E001#5",
+      "cita": "—Dice lo que yo puedo decir, aunque no lo firmara."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "L01-E001#6",
+      "cita": "aunque no lo firmara"
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "f-padre",
+      "cita": "—Sé lo demás."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "f-madre",
+      "cita": "—Tu madre me lo contó porque a alguien tenía que contárselo"
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "base/01-mundo#18",
+      "cita": "—Al que cojea."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "lucia",
+      "hecho": "base/01-mundo#20",
+      "cita": "Yo no llego a la primavera."
+    }
+  ],
+  "dialogos": [
+    {
+      "quien": "lucia",
+      "linea": "Límpiate los pies. Y no me digas que ya los traes limpios."
+    },
+    {
+      "quien": "irene",
+      "linea": "Con esto no se toma el jarabe."
+    },
+    {
+      "quien": "lucia",
+      "linea": "Así que llegó. No las tenía todas conmigo."
+    },
+    {
+      "quien": "irene",
+      "linea": "Llegó. ¿Lo escribió usted?"
+    },
+    {
+      "quien": "lucia",
+      "linea": "La escribí. La carta es femenina, Irene. Y el sobre también lo escribí yo."
+    },
+    {
+      "quien": "lucia",
+      "linea": "A ti las cosas hay que dártelas por escrito y sin nadie delante."
+    },
+    {
+      "quien": "irene",
+      "linea": "Desde esa cama no se llega a la capitanía."
+    },
+    {
+      "quien": "lucia",
+      "linea": "Tengo quien me sube la leche y no pregunta. Le di dos monedas. Una era para dejarla encima."
+    },
+    {
+      "quien": "lucia",
+      "linea": "Que no se ahogó es cosa mía, y por eso te la he escrito. El nombre no lo es. No me corresponde a mí dártelo."
+    },
+    {
+      "quien": "lucia",
+      "linea": "No. En este pueblo cojea uno. Los demás andan mal."
+    },
+    {
+      "quien": "lucia",
+      "linea": "Eso no es prometer. Prometer lleva sujeto y lleva día."
+    },
+    {
+      "quien": "irene",
+      "linea": "Voy antes del jueves. Se lo prometo."
+    }
+  ]
+}

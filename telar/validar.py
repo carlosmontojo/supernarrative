@@ -217,6 +217,7 @@ def validar(canon, proyecto, contrato, delta, texto, paquete_meta=None):
             except ValueError:
                 pass
 
+    PUBLICOS = ("fisico", "ocupacion", "rango", "rasgo", "vital", "trato", "edad", "ubicacion")
     # ---- conocimiento -------------------------------------------------------
     aprende = set()  # (quien, hecho) adquiridos en esta misma escena
     hechos_locales = {}
@@ -242,6 +243,8 @@ def validar(canon, proyecto, contrato, delta, texto, paquete_meta=None):
             inf.add("bloqueante", "hecho_desconocido", f"Uso {j}: el hecho «{u.get('hecho')}» no existe.")
         elif not sabe(u["quien"], u["hecho"]):
             h = canon.hecho(u["hecho"])
+            if h and h["clase"] == "tipado" and h["modo"] == "narrador" and h["atributo"].split(":")[0] in PUBLICOS:
+                continue  # lo que cualquiera ve o sabe de un vecino no es un secreto
             desc = f"{canon.nombre(h['sujeto'])} · {h['atributo']}: {h['valor']}" if h else u["hecho"]
             inf.add("bloqueante", "conocimiento_imposible",
                     f"{canon.nombre(u['quien'])} actúa o habla sabiendo algo que no sabe en este momento: «{desc}».", cita=u.get("cita"))
@@ -249,13 +252,15 @@ def validar(canon, proyecto, contrato, delta, texto, paquete_meta=None):
         if op["tipo"] != "conocimiento":
             continue
         fuente = op.get("fuente")
-        if fuente and fuente != "lector" and not op.get("mentira") and not sabe(fuente, op["hecho"]):
+        local = hechos_locales.get(op["hecho"])
+        suyo = bool(local) and (str(local.get("modo", "")).endswith(":" + fuente) or local.get("dicho_por") == fuente)
+        if fuente and fuente != "lector" and not op.get("mentira") and not suyo and not sabe(fuente, op["hecho"]):
             inf.add("importante", "fuente_no_sabe",
                     f"Operación {i}: {canon.nombre(op['quien'])} se entera por {canon.nombre(fuente)}, que no consta que lo sepa. "
                     "Si miente o especula, márcalo con «mentira»: true.", op=i)
     prohibidos = set(contrato.get("no_revelar", []))
     for i, op in enumerate(ops):
-        if op["tipo"] == "conocimiento" and op["quien"] == "lector" and op.get("nivel", "sabe") in SABE and op["hecho"] in prohibidos:
+        if op["tipo"] == "conocimiento" and op["quien"] == "lector" and op.get("nivel", "sabe") == "sabe" and op["hecho"] in prohibidos:
             inf.add("bloqueante", "revelacion_prohibida", f"Operación {i}: la escena revela al lector «{op['hecho']}», que el contrato prohíbe revelar todavía.", op=i)
 
     # ---- objetos y reglas del mundo ----------------------------------------
