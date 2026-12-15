@@ -1,0 +1,32 @@
+{
+  "pasaria_pagina": true,
+  "por_que": "La línea del sobre es un gancho limpio y la última pregunta de Irene me dice que es lista: quiero ver qué contesta el chico.",
+  "preguntas": [
+    "¿Quién ha dejado el sobre en la capitanía y por qué ahora, después de tantos años?",
+    "Si el padre no se ahogó, ¿qué le pasó? ¿Lo mataron, o sigue vivo?",
+    "¿Qué va a contestar Tomás: quién sabe que pasa por allí antes de que abran?",
+    "¿Por qué lacre, si nadie lo usa ya en el pueblo? ¿Es un mensaje dentro del mensaje?",
+    "¿Qué abre la llave de bronce que lleva en el delantal?",
+    "¿Por qué la carta habla de Irene en tercera persona («el padre de Irene Valcárcel») si va dirigida a ella?"
+  ],
+  "predicciones": [
+    "Tomás dirá un nombre, o dos, y uno será alguien de la capitanía o cercano a ella.",
+    "El padre era el farero anterior y su muerte se dio por accidente en el mar sin que apareciera el cuerpo.",
+    "Llegarán más sobres con lacre, cada uno con una frase más.",
+    "El lacre saldrá de una casa concreta del pueblo, de alguien viejo o de alguien con papeles antiguos; Irene lo rastreará por ahí.",
+    "Quien escribe no es un enemigo: es alguien que calló entonces y ya no aguanta."
+  ],
+  "aburrimiento": [],
+  "confusion": [
+    "«Iba por el escalón ochenta y siete cuando sonó la aldaba» — durante dos párrafos no sé quién sube ni qué escalera es; deduzco que es un faro por la mecha y el aceite, pero la palabra no aparece y tardo en situarme.",
+    "«Sacó otra del bolsillo y la dejó a la vista, cerrada entre dos dedos» — «a la vista» y «cerrada» se me pelean; he tenido que releer para imaginar el gesto."
+  ],
+  "emocion": "Curiosidad, y un pellizco pequeño cuando se limpia las manos dos veces y se da cuenta de que el chico la mira. No llega a encogerme: todavía no sé qué era ese padre para ella.",
+  "tension": 6,
+  "apego": {
+    "Irene": 3,
+    "Tomás": 3
+  },
+  "sobra": "Poco. El segundo intercambio sobre el lacre («¿Y para qué sirve?» / «Yo no la he abierto» / «Ya lo veo») estira la espera un pelo más de la cuenta, y «que no había cambiado» es un guiño del narrador que no necesito.",
+  "frase": "Mi padre dice que las cartas sin remite son de dinero o de muerto."
+}

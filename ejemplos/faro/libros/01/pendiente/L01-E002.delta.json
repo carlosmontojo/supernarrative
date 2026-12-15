@@ -1,0 +1,420 @@
+{
+  "escena": "L01-E002",
+  "resumen": "Irene baja al muelle y enseña a Marcos el lacre del sobre, sin dejarle ver el nombre ni el contenido. Él, que nunca habla por aproximación, contesta con otra pregunta, con la saca lacrada del vapor de Bilbao y con un «será de algún barco de paso», y no pregunta qué dice la carta; las manos se le equivocan en la costura. Irene se va sin respuesta, decide mirar ella el parte de mareas desde mañana y preguntar por el lacre en el estanco.",
+  "meta": {
+    "tension": 5,
+    "tipo": "conflicto",
+    "gancho": "decision",
+    "t_fin": 1.42
+  },
+  "presentes": [
+    "irene",
+    "marcos"
+  ],
+  "ops": [
+    {
+      "tipo": "entidad",
+      "id": "caseta",
+      "nombre": "la caseta del práctico",
+      "clase_entidad": "lugar",
+      "alias": [
+        "caseta",
+        "caseta del práctico"
+      ],
+      "importancia": 2,
+      "ficha": {
+        "dentro": "muelle",
+        "descripcion": "caseta de Marcos al final del muelle, pasados once norays; la puerta lleva hinchada desde octubre y no cierra del todo"
+      }
+    },
+    {
+      "tipo": "entidad",
+      "id": "vapor-bilbao",
+      "nombre": "el vapor de Bilbao",
+      "clase_entidad": "objeto",
+      "alias": [
+        "vapor de Bilbao"
+      ],
+      "importancia": 1,
+      "ficha": {
+        "descripcion": "vapor que toca Puerto Sombra cada quince días y trae la saca del correo (lo menciona Marcos)"
+      }
+    },
+    {
+      "tipo": "evento",
+      "ref": "ev-lacre",
+      "descripcion": "Irene baja al muelle y enseña a Marcos el lacre rojo del sobre para que le diga de dónde sale; le oculta el nombre escrito y no le deja ver el contenido",
+      "participantes": [
+        "irene",
+        "marcos"
+      ],
+      "testigos": [],
+      "lugar": "muelle",
+      "cita": "Irene sacó el sobre del bolsillo. Lo sostuvo con el nombre contra la palma y la solapa hacia él, donde quedaba medio goterón rojo con la marca del pulgar."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "marcos-no-toca",
+      "sujeto": "marcos",
+      "valor": "Al ver el lacre, Marcos se quita el sombrero y no alarga la mano para coger el sobre",
+      "peso": "estructural",
+      "saben": [
+        "irene",
+        "marcos"
+      ],
+      "cita": "Marcos miró el lacre. Se quitó el sombrero y se lo quedó en la mano, contra el cabo. No alargó la otra."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "marcos-pregunta-quien",
+      "sujeto": "marcos",
+      "valor": "Marcos responde a la pregunta de Irene con otra: quién le ha subido el sobre",
+      "modo": "personaje:marcos",
+      "peso": "estructural",
+      "cita": "—¿Quién se lo ha subido?"
+    },
+    {
+      "tipo": "hecho",
+      "ref": "marcos-consignatarios",
+      "sujeto": "marcos",
+      "atributo": "explicacion_lacre",
+      "valor": "Marcos dice que los consignatarios todavía gastan lacre para los manifiestos y que el vapor de Bilbao trae la saca lacrada cada quince días",
+      "modo": "personaje:marcos",
+      "peso": "estructural",
+      "cita": "—Los consignatarios lo gastan todavía, para los manifiestos. El vapor de Bilbao trae la saca lacrada cada quince días."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "irene-saca",
+      "sujeto": "irene",
+      "valor": "Irene dice que el lacre de la saca viene con sello y es de color de hígado, no como el del sobre",
+      "modo": "personaje:irene",
+      "peso": "ambiental",
+      "cita": "—La saca viene con sello. Y de color de hígado."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "marcos-barco-paso",
+      "sujeto": "marcos",
+      "atributo": "explicacion_lacre",
+      "valor": "Marcos dice que el lacre será de algún barco de paso",
+      "modo": "personaje:marcos",
+      "peso": "estructural",
+      "contradice": "f-lacre",
+      "cita": "—Entonces será de algún barco de paso."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "marcos-manos",
+      "sujeto": "marcos",
+      "valor": "Mientras habla del lacre, las manos de Marcos se equivocan en la costura del cabo: meten el chicote por donde no toca, dos veces",
+      "peso": "estructural",
+      "saben": [
+        "irene"
+      ],
+      "cita": "Habían vuelto al cabo, de pie como estaba, y metían el chicote por donde no tocaba. Lo sacó. Lo metió otra vez por el mismo sitio."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "marcos-exacto",
+      "sujeto": "marcos",
+      "valor": "Marcos da la pleamar con minutos y sabe qué barco ha tocado puerto, cuál pasó de largo y con qué carga, en cualquier semana desde que es práctico; Irene nunca le había oído decir «será»",
+      "peso": "estructural",
+      "saben": [
+        "irene"
+      ],
+      "cita": "Marcos daba la pleamar con minutos. Sabía qué barco había tocado puerto en cualquier semana desde que era práctico, cuál había pasado de largo y con qué carga. Irene no le había oído nunca decir «será»."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "irene-a-su-nombre",
+      "sujeto": "irene",
+      "valor": "Irene dice que el sobre se dejó en tierra a nombre de la farera; cuando Marcos pregunta si iba a su nombre, no contesta",
+      "modo": "personaje:irene",
+      "peso": "estructural",
+      "cita": "—Un barco de paso —dijo ella— que deja cartas en tierra a nombre de la farera."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "marcos-no-pregunta",
+      "sujeto": "marcos",
+      "valor": "Marcos, que suele preguntar a Irene por todo (la mecha, el carbón, el agua en el cuarto de abajo), no pregunta qué dice la carta",
+      "peso": "estructural",
+      "saben": [
+        "irene"
+      ],
+      "cita": "Él no había preguntado qué decía. Preguntaba por la mecha, por el carbón, por si le había entrado agua en el cuarto de abajo con el último temporal"
+    },
+    {
+      "tipo": "hecho",
+      "ref": "irene-educacion",
+      "sujeto": "irene",
+      "valor": "Irene atribuye a la buena educación de Marcos que no pregunte por el contenido de la carta",
+      "modo": "pensamiento:irene",
+      "peso": "estructural",
+      "cita": "Del sobre, nada. Irene lo apuntó en la cuenta de la buena educación, que en aquel hombre era larga."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "irene",
+      "valor": "Algunos días Irene baja al pueblo por el otro camino para no pasar por el muelle, de tanto como pregunta Marcos",
+      "peso": "ambiental",
+      "cita": "preguntaba tanto que algunos días ella bajaba al pueblo por el otro camino para no pasar por el muelle"
+    },
+    {
+      "tipo": "hecho",
+      "ref": "marcos-preguntara",
+      "sujeto": "marcos",
+      "valor": "Irene pide a Marcos que se acuerde de quién gasta lacre rojo en el puerto; él contesta que preguntará",
+      "modo": "personaje:marcos",
+      "peso": "estructural",
+      "cita": "—Si se acuerda de quién gasta lacre rojo por aquí, ya sabe dónde vivo.\n\n—Preguntaré."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "marea-viva",
+      "sujeto": "muelle",
+      "valor": "Marcos dice que el jueves hay marea viva y que Irene amarre bien lo de abajo",
+      "modo": "personaje:marcos",
+      "peso": "ambiental",
+      "cita": "—El jueves, la viva —dijo—. Amarre bien lo de abajo."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "marcos",
+      "valor": "Marcos pensaba subir el parte de mareas al faro a mediodía",
+      "modo": "personaje:marcos",
+      "peso": "ambiental",
+      "cita": "—El parte se lo iba a subir a mediodía."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "caseta",
+      "valor": "La puerta de la caseta del práctico lleva hinchada desde octubre y no cierra del todo",
+      "peso": "ambiental",
+      "cita": "la puerta de la caseta llevaba hinchada desde octubre y ya no cerraba del todo"
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "muelle",
+      "valor": "El muelle tiene once norays hasta la caseta del práctico",
+      "peso": "ambiental",
+      "cita": "El muelle tenía once norays hasta la caseta del práctico."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "poyo-tampon",
+      "sujeto": "capitania",
+      "valor": "El poyo de la capitanía es una piedra igual que las demás, con una mancha de tampón morado en una esquina",
+      "peso": "ambiental",
+      "saben": [
+        "irene"
+      ],
+      "cita": "Una piedra igual que las demás, con una mancha de tampón morado en una esquina."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "carta",
+      "atributo": "portador",
+      "valor": "irene",
+      "peso": "estructural",
+      "cita": "Guardó el sobre junto a la llave y se limpió las manos en el delantal."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "irene-parte",
+      "sujeto": "irene",
+      "valor": "Irene decide bajar ella a mirar el parte de mareas a la pizarra a partir de mañana, en vez de esperar a que Marcos se lo suba",
+      "modo": "pensamiento:irene",
+      "peso": "estructural",
+      "cita": "El parte de mareas lo bajaría a mirar ella a la pizarra, a partir de mañana, que para eso estaba."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "irene",
+      "atributo": "objetivo",
+      "valor": "preguntar en el estanco quién ha pedido lacre alguna vez",
+      "peso": "estructural",
+      "cita": "Y lo del lacre iba a preguntarlo en el estanco. No lo vendían. Por eso mismo sabrían quién lo había pedido alguna vez."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "marcos",
+      "hecho": "L01-E001#7",
+      "nivel": "sabe",
+      "fuente": "irene",
+      "detalle": "Ve el medio goterón de lacre rojo en la solapa y oye de Irene que no tiene sello",
+      "cita": "—Esto no tiene sello."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "marcos",
+      "hecho": "L01-E001#3",
+      "nivel": "parcial",
+      "fuente": "irene",
+      "detalle": "Sabe que Irene ha recibido un sobre lacrado y que, según ella, iba a nombre de la farera; no sabe quién lo subió ni dónde apareció",
+      "cita": "—¿Iba a su nombre?\n\nIrene no contestó."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "marcos",
+      "hecho": "L01-E001#5",
+      "nivel": "ignora",
+      "detalle": "Irene no le enseña ni le cuenta lo que dice la carta, y él no lo pregunta",
+      "cita": "Él no había preguntado qué decía."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "@marcos-barco-paso",
+      "nivel": "sospecha",
+      "fuente": "marcos",
+      "mentira": true,
+      "detalle": "No se cree lo del barco de paso: nota que Marcos, tan exacto, dice «será», pero no llega a pensar que él sepa de dónde sale el lacre",
+      "cita": "Irene no le había oído nunca decir «será»."
+    },
+    {
+      "tipo": "relacion",
+      "de": "irene",
+      "a": "marcos",
+      "dim": {
+        "confianza": 1
+      },
+      "nota": "Deja de fiarse de él para el parte de mareas y para el lacre; todavía lo disculpa por educado",
+      "cita": "—No le pido que pregunte. Le pido que se acuerde."
+    },
+    {
+      "tipo": "movimiento",
+      "hilo": "h-carta",
+      "mov": "complicar",
+      "descripcion": "Marcos esquiva la pregunta por el lacre con datos ciertos que no vienen a cuento (la saca del vapor de Bilbao) y con un vago «barco de paso»; Irene se queda sin respuesta y decide preguntar en el estanco",
+      "cita": "—Entonces será de algún barco de paso."
+    },
+    {
+      "tipo": "movimiento",
+      "hilo": "h-padre",
+      "mov": "plantar",
+      "descripcion": "Marcos reacciona al lacre como alguien implicado: no toca el sobre, pierde la mano en la costura y no pregunta qué dice la carta; Irene lo disculpa por educación",
+      "cita": "Del sobre, nada. Irene lo apuntó en la cuenta de la buena educación, que en aquel hombre era larga."
+    },
+    {
+      "tipo": "refuerzo",
+      "pista": "p-lacre",
+      "cita": "—Esto no tiene sello."
+    },
+    {
+      "tipo": "pista",
+      "id": "p-sera",
+      "hilo": "h-padre",
+      "descripcion": "Marcos, que da la pleamar con minutos, dice «será» y se equivoca dos veces en una costura que sus manos hacen solas",
+      "sutileza": 5,
+      "mecanismo": "comportamiento",
+      "clase_pista": "verdadera",
+      "cita": "Irene no le había oído nunca decir «será»."
+    },
+    {
+      "tipo": "pista",
+      "id": "p-no-pregunta",
+      "hilo": "h-padre",
+      "descripcion": "Marcos, que pregunta a Irene por todo, no pregunta qué dice la carta ni alarga la mano hacia el sobre",
+      "sutileza": 6,
+      "mecanismo": "omision",
+      "clase_pista": "verdadera",
+      "cita": "Él no había preguntado qué decía."
+    }
+  ],
+  "usa": [
+    {
+      "tipo": "objeto",
+      "quien": "irene",
+      "objeto": "carta",
+      "cita": "Irene sacó el sobre del bolsillo."
+    },
+    {
+      "tipo": "objeto",
+      "quien": "irene",
+      "objeto": "llave",
+      "cita": "Guardó el sobre junto a la llave"
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "L01-E001#7",
+      "cita": "—Esto no tiene sello."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "L01-E001#12",
+      "cita": "A la altura de la capitanía se paró delante del poyo."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "L01-E001#13",
+      "cita": "Y lo del lacre iba a preguntarlo en el estanco. No lo vendían."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "L01-E001#8",
+      "cita": "con una mancha de tampón morado en una esquina"
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "marcos",
+      "hecho": "f-lacre",
+      "cita": "Marcos miró el lacre. Se quitó el sombrero y se lo quedó en la mano, contra el cabo. No alargó la otra."
+    }
+  ],
+  "dialogos": [
+    {
+      "quien": "irene",
+      "linea": "No vengo por el parte."
+    },
+    {
+      "quien": "irene",
+      "linea": "Usted ha visto pasar todo el papel de este puerto. ¿De dónde sale esto?"
+    },
+    {
+      "quien": "marcos",
+      "linea": "¿Quién se lo ha subido?"
+    },
+    {
+      "quien": "irene",
+      "linea": "He preguntado yo primero."
+    },
+    {
+      "quien": "marcos",
+      "linea": "Los consignatarios lo gastan todavía, para los manifiestos. El vapor de Bilbao trae la saca lacrada cada quince días. Eso lo ve usted desde arriba."
+    },
+    {
+      "quien": "irene",
+      "linea": "La saca viene con sello. Y de color de hígado."
+    },
+    {
+      "quien": "marcos",
+      "linea": "Entonces será de algún barco de paso. A las once empieza a entrar el agua. Con este nordeste sube hasta la segunda argolla, ya lo verá."
+    },
+    {
+      "quien": "irene",
+      "linea": "Un barco de paso que deja cartas en tierra a nombre de la farera."
+    },
+    {
+      "quien": "marcos",
+      "linea": "¿Iba a su nombre?"
+    },
+    {
+      "quien": "irene",
+      "linea": "Si se acuerda de quién gasta lacre rojo por aquí, ya sabe dónde vivo."
+    },
+    {
+      "quien": "irene",
+      "linea": "No le pido que pregunte. Le pido que se acuerde."
+    },
+    {
+      "quien": "marcos",
+      "linea": "El jueves, la viva. Amarre bien lo de abajo."
+    }
+  ]
+}

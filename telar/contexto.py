@@ -148,7 +148,7 @@ def compilar(canon, proyecto, contrato):
             lineas.append(f"### {e}\n- (entidad nueva, sin canon previo)")
             continue
         alias = f" (alias: {', '.join(ent['alias'])})" if ent["alias"] else ""
-        bloque = [f"### {ent['nombre']}{alias}" + (" — punto de vista" if e == pov else "")]
+        bloque = [f"### {ent['nombre']} `{e}`{alias}" + (" — punto de vista" if e == pov else "")]
         for campo in CAMPOS_FICHA:
             if ent["ficha"].get(campo):
                 v = ent["ficha"][campo]
@@ -172,6 +172,13 @@ def compilar(canon, proyecto, contrato):
         for h in canon.libres(e, t)[:12]:
             if h["modo"] == "narrador" and h["clase"] != "evento":
                 bloque.append(_hecho(p, h, canon))
+        for h in canon.q("SELECT * FROM hechos WHERE atributo='portador' AND valor=? AND clase='tipado' AND estado!='retirado' "
+                         "AND desde<=? AND (hasta IS NULL OR hasta>?)", e, t, t):
+            obj = canon.entidad(h["sujeto"])
+            desc = f" ({obj['ficha']['descripcion']})" if obj and obj["ficha"].get("descripcion") else ""
+            bloque.append(f"- lleva: {canon.nombre(h['sujeto'])} `{h['sujeto']}`{desc}  `{h['id']}`")
+            p.hechos.add(h["id"])
+            p.entidades.add(h["sujeto"])
         lineas.append("\n".join(bloque))
     p.lista("Quién está en la escena (estado exacto en este momento)", lineas, "presentes")
 
@@ -229,7 +236,7 @@ def compilar(canon, proyecto, contrato):
             actual = sabido[e].get(hid)
             if not actual or actual["nivel"] not in SABE:
                 h = canon.hecho(hid)
-                if h and h["sujeto"] != e or h and h["clase"] != "tipado":
+                if h and h["valor"] != e and (h["sujeto"] != e or h["clase"] != "tipado"):
                     ignora.append(f"{_describir(canon, h)} `{hid}`")
                     p.hechos.add(hid)
         bloque = [f"### {canon.nombre(e)}"]
@@ -262,7 +269,7 @@ def compilar(canon, proyecto, contrato):
     # ---- hilos y pistas -----------------------------------------------------
     lineas = []
     del_contrato = contrato.get("hilos", [])
-    abiertos = {h["id"]: h for h in canon.hilos_abiertos()}
+    abiertos = {h["id"]: h for h in canon.q("SELECT * FROM hilos WHERE estado NOT IN ('resuelto','abandonado') ORDER BY (estado='planeado'), intensidad DESC")}
     orden_hilos = [h for h in del_contrato if canon.q1("SELECT 1 FROM hilos WHERE id=?", h)] + [h for h in abiertos if h not in del_contrato]
     escenas_restantes = lambda lim: lim - orden
     for hid in orden_hilos:
@@ -276,7 +283,7 @@ def compilar(canon, proyecto, contrato):
             if falta <= 0:
                 l += " — **VENCIDO: tenía que estar resuelto ya**"
             elif falta <= 5 and h["limite_orden"] // 100000 == libro:
-                l += f" — vence en {falta} escenas"
+                l += f" — vence en {falta} escena{'s' if falta != 1 else ''}"
         if h["ultimo_orden"] is not None and h["ultimo_orden"] // 100000 == libro and orden - h["ultimo_orden"] >= umb["hilo_sin_tocar"]:
             l += f" — sin tocar desde hace {orden - h['ultimo_orden']} escenas"
         lineas.append(l)
@@ -301,7 +308,7 @@ def compilar(canon, proyecto, contrato):
         ent = canon.entidad(lugar)
         p.entidades.add(lugar)
         if ent:
-            lineas.append(f"### {ent['nombre']}")
+            lineas.append(f"### {ent['nombre']} `{lugar}`")
             for k, v in ent["ficha"].items():
                 lineas.append(f"- {k}: {canon.nombre(v) if k == 'dentro' else v}")
             for h in list(canon.estado(lugar, t)) + list(canon.libres(lugar, t)[:8]):
@@ -341,6 +348,9 @@ def compilar(canon, proyecto, contrato):
             pass
     nombres = [canon.nombre(e) for e in presentes]
     p.lista("Lista de desgaste (evítalo: ya está muy usado)", [f"- {d}" for d in tx.desgaste(textos, nombres)], "desgaste")
+
+    otras = canon.q("SELECT id, nombre, tipo FROM entidades WHERE fusionada_en IS NULL AND importancia>=1 ORDER BY importancia DESC, id LIMIT 80")
+    p.lista("Índice de entidades del canon (id · nombre)", [", ".join(f"`{o['id']}` {o['nombre']}" for o in otras)], "mundo")
 
     usado = sum(len(c) + len(t) + 8 for t, c, _ in p.secciones)
     libre = max(2000, min(pres["continuidad"], pres["total"] - usado - 500))

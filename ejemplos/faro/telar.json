@@ -1,0 +1,13 @@
+{
+  "nombre": "El lacre rojo",
+  "idioma": "es",
+  "dias_por_anio": 365,
+  "umbrales": {
+    "hilo_sin_tocar": 25,
+    "pista_sin_refuerzo": 30,
+    "personaje_ausente": 30,
+    "tics_por_mil": 4.0,
+    "solapamiento_ejemplares": 2,
+    "obligaciones_max": 3
+  }
+}

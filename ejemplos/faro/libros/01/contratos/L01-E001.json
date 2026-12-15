@@ -1,0 +1,9 @@
+{"id": "L01-E001", "capitulo": 1, "pov": "irene", "presentes": ["irene", "tomas"], "lugar": "faro", "t": 1.0,
+ "tipo": "revelacion", "quiere": "despachar al chico y seguir con la linterna", "obstaculo": "lo que el chico trae",
+ "giro": "de rutina a inquietud", "emocion_lector": "curiosidad", "gancho": "pregunta", "palabras": 550,
+ "hilos": ["h-carta"],
+ "obligaciones": [
+   {"tipo": "movimiento", "hilo": "h-carta", "mov": "plantar", "descripcion": "Tomás entrega una carta sin firma, cerrada con lacre rojo. Dice una sola cosa: que el padre de Irene no se ahogó."},
+   {"tipo": "hecho", "sujeto": "carta", "descripcion": "Queda claro que el lacre rojo es raro: ya nadie lo usa en el pueblo."}],
+ "no_revelar": ["f-padre", "f-autora", "f-lacre"],
+ "notas": "Tomás no sabe quién se la dio: la encontró en el poyo de la capitanía con el nombre de Irene y una moneda encima."}

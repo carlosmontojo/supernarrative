@@ -240,6 +240,10 @@ def cmd_consultar(args):
             r = canon.relacion(de, hacia, t)
             if r:
                 print(f"- {canon.nombre(de)} → {canon.nombre(hacia)}: {r['dim']} · pública: {r['publica'] or '—'} · privada: {r['privada'] or '—'} · {r['nota'] or ''}")
+    elif q == "entidades":
+        for e in canon.q("SELECT * FROM entidades WHERE fusionada_en IS NULL ORDER BY tipo, importancia DESC, id"):
+            if not arg or arg.lower() in (e["nombre"] + e["id"] + e["tipo"]).lower():
+                print(f"- `{e['id']}` {e['nombre']} ({e['tipo']})")
     elif q == "hecho":
         h = canon.hecho(arg)
         if not h:
@@ -388,7 +392,7 @@ def main(argv=None):
     s.add_argument("--todo", action="store_true", help="Incluir también los hallazgos importantes"); s.set_defaults(f=cmd_reverificar)
 
     s = sub.add_parser("consultar", help="Preguntar al canon")
-    s.add_argument("que", choices=["estado", "sabe", "quien-sabe", "hilos", "pistas", "buscar", "tiempo", "relacion", "hecho"])
+    s.add_argument("que", choices=["estado", "sabe", "quien-sabe", "hilos", "pistas", "buscar", "tiempo", "relacion", "hecho", "entidades"])
     s.add_argument("argumento", nargs="*"); s.add_argument("--en", help="Estado justo antes de esta escena")
     s.add_argument("--t", type=float, help="Tiempo de historia"); s.set_defaults(f=cmd_consultar)
 

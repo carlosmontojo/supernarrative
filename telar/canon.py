@@ -19,7 +19,8 @@ T_SIEMPRE = -1e18
 SABE = ("sabe", "sospecha", "parcial", "cree_falso")
 NIVELES = SABE + ("olvido", "ignora")
 MODOS_VERDAD = ("narrador",)
-MODOS = ("narrador", "personaje", "figurado", "sueño", "rumor")
+PROPIOS = ("fisico", "ocupacion", "rango", "edad", "emocion", "objetivo", "ubicacion", "nombre_real")
+MODOS = ("narrador", "personaje", "pensamiento", "figurado", "sueño", "rumor")
 
 # Vocabulario cerrado de atributos que valida el código.
 #   param:   el atributo lleva destinatario («trato:marcos», «rasgo:ojos»)
@@ -128,8 +129,9 @@ def es_tipado(op):
 def modo_de(op):
     """Devuelve (modo, dicho_por). «personaje:irene» → ('personaje', 'irene')."""
     m = op.get("modo", "narrador")
-    if m.startswith("personaje"):
-        return "personaje", (m.split(":", 1)[1] if ":" in m else op.get("dicho_por"))
+    for clase in ("personaje", "pensamiento"):
+        if m.startswith(clase):
+            return clase, (m.split(":", 1)[1] if ":" in m else op.get("dicho_por"))
     return m, None
 
 
@@ -194,8 +196,9 @@ class Canon:
         return self.c.execute(sql, args).fetchone()
 
     # -------------------------------------------------------------- aplicar
-    def aplicar(self, doc, *, escena=None, orden=0, t=None, estado="escrito", origen=None):
-        ctx = {"escena": escena, "orden": orden, "t": t, "estado": estado, "origen": origen or escena, "refs": {}}
+    def aplicar(self, doc, *, escena=None, orden=0, t=None, estado="escrito", origen=None, presentes=()):
+        ctx = {"escena": escena, "orden": orden, "t": t, "estado": estado, "origen": origen or escena, "refs": {},
+               "presentes": list(presentes)}
         for i, op in enumerate(doc.get("ops", [])):
             tipo = op.get("tipo")
             if tipo not in TIPOS_OP:
@@ -285,6 +288,20 @@ class Canon:
         )
         if visible:
             self._conoce("lector", hid, "sabe", ctx, como="narrado", cita=op.get("cita"))
+        if ctx["estado"] == "escrito" and not op.get("oculto"):
+            # Lo dicho en voz alta lo oyen los presentes y el lector; lo pensado, solo quien lo piensa y el lector.
+            oyentes = []
+            if modo == "personaje":
+                oyentes = ["lector"] + [q for q in dict.fromkeys(ctx["presentes"] + ([dicho_por] if dicho_por else []))]
+            elif modo == "pensamiento":
+                oyentes = ["lector"] + ([dicho_por] if dicho_por else [])
+            for q in oyentes:
+                self._conoce(q, hid, "sabe", ctx, como="oído" if modo == "personaje" else "pensado", cita=op.get("cita"))
+        if tipado and verdad and atributo == "portador" and valor not in ("nadie", "desconocido"):
+            self._conoce(valor, hid, "sabe", ctx, como="lo lleva")  # quien lleva algo sabe que lo lleva
+        if tipado and verdad and not op.get("oculto") and (
+                atributo in PROPIOS or atributo.startswith("rasgo:")):
+            self._conoce(sujeto, hid, "sabe", ctx, como="propio")  # cada cual conoce lo suyo
         self._saben(op, hid, ctx)
         if op.get("ref"):
             ctx["refs"][op["ref"]] = hid
@@ -483,7 +500,7 @@ class Canon:
             auto = {"ops": [{"tipo": "hecho", "sujeto": e, "atributo": "ubicacion", "valor": contrato["lugar"],
                              "id": f"{sid}@ubi:{e}", "oculto": True} for e in presentes]}
             self.aplicar(auto, escena=sid, orden=orden, t=contrato["t"])
-        self.aplicar(delta, escena=sid, orden=orden, t=contrato["t"])
+        self.aplicar(delta, escena=sid, orden=orden, t=contrato["t"], presentes=presentes)
         for u in delta.get("usa", []):
             self.c.execute("INSERT INTO usos VALUES(?,?,?)", (sid, u.get("tipo"), json.dumps(u, ensure_ascii=False)))
         for h in (paquete_meta or {}).get("hechos", []):

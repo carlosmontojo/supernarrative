@@ -1,0 +1,9 @@
+{"id": "L01-E004", "capitulo": 2, "pov": "irene", "presentes": ["irene", "marcos"], "lugar": "faro", "t": 2.4, "despues_de": ["L01-E003"],
+ "tipo": "revelacion", "quiere": "no tener que preguntarlo", "obstaculo": "él tampoco va a decirlo",
+ "giro": "de «usted» a «tú»", "emocion_lector": "alivio contenido", "gancho": "ninguno", "palabras": 600,
+ "hilos": ["h-padre"],
+ "obligaciones": [
+   {"tipo": "movimiento", "hilo": "h-padre", "mov": "revelar", "descripcion": "Irene lo sabe y él sabe que ella lo sabe, sin que nadie pronuncie la palabra «padre»."},
+   {"tipo": "hecho", "sujeto": "irene", "atributo": "trato:marcos", "descripcion": "Irene pasa a tutearle. Es el único gesto."}],
+ "ecos": [],
+ "notas": "Anochece. Marcos sube los ciento doce escalones con su pierna. Sin abrazo y sin lágrimas."}

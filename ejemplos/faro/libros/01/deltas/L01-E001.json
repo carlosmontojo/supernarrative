@@ -1,0 +1,380 @@
+{
+  "escena": "L01-E001",
+  "resumen": "Tomás sube al faro con un sobre que encontró en el poyo de la capitanía, con el nombre de Irene y una moneda encima. Irene rompe el lacre rojo, que ya nadie usa en el pueblo, y lee una sola línea sin firma: su padre no se ahogó. Guarda la carta y ofrece al chico otra moneda por una respuesta: quién sabe que él pasa por la capitanía antes de que abran.",
+  "meta": {
+    "tension": 4,
+    "tipo": "revelacion",
+    "gancho": "pregunta",
+    "t_fin": 1.02
+  },
+  "presentes": [
+    "irene",
+    "tomas"
+  ],
+  "ops": [
+    {
+      "tipo": "entidad",
+      "id": "capitania",
+      "nombre": "la capitanía",
+      "clase_entidad": "lugar",
+      "alias": [
+        "capitanía"
+      ],
+      "importancia": 2,
+      "ficha": {
+        "descripcion": "capitanía de Puerto Sombra; tiene un poyo a la entrada y sus cartas llevan un tampón morado"
+      }
+    },
+    {
+      "tipo": "entidad",
+      "id": "estanco",
+      "nombre": "el estanco",
+      "clase_entidad": "lugar",
+      "alias": [
+        "estanco"
+      ],
+      "importancia": 1,
+      "ficha": {
+        "descripcion": "estanco de Puerto Sombra; vende papel de carta"
+      }
+    },
+    {
+      "tipo": "entidad",
+      "id": "arnaiz",
+      "nombre": "los Arnáiz",
+      "clase_entidad": "faccion",
+      "alias": [
+        "Arnáiz"
+      ],
+      "importancia": 1,
+      "ficha": {
+        "descripcion": "familia de Puerto Sombra; tienen un perro suelto en la cuesta del cabo (lo menciona Tomás)"
+      }
+    },
+    {
+      "tipo": "evento",
+      "ref": "ev-entrega",
+      "descripcion": "Tomás sube al faro y entrega a Irene un sobre a su nombre",
+      "participantes": [
+        "irene",
+        "tomas"
+      ],
+      "testigos": [],
+      "lugar": "faro",
+      "cita": "—Que es para usted —dijo el chico—."
+    },
+    {
+      "tipo": "evento",
+      "ref": "ev-abre",
+      "descripcion": "Irene rompe el lacre y abre la carta delante de Tomás; él recoge los trozos de lacre",
+      "participantes": [
+        "irene",
+        "tomas"
+      ],
+      "testigos": [],
+      "lugar": "faro",
+      "causas": [
+        "@ev-entrega"
+      ],
+      "cita": "Lo partió con el pulgar. Cayeron al suelo dos escamas rojas y Tomás se agachó a recogerlas."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "carta-contenido",
+      "sujeto": "carta",
+      "atributo": "contenido",
+      "valor": "La carta contiene una sola línea, en mayúsculas de imprenta: que el padre de Irene Valcárcel no se ahogó",
+      "peso": "estructural",
+      "saben": [
+        "irene"
+      ],
+      "cita": "EL PADRE DE IRENE VALCÁRCEL NO SE AHOGÓ."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "carta-sin-firma",
+      "sujeto": "carta",
+      "atributo": "firma",
+      "valor": "La carta no lleva firma ni nada más escrito: ni en el reverso de la hoja ni dentro del sobre",
+      "peso": "estructural",
+      "saben": [
+        "irene"
+      ],
+      "cita": "Irene dio la vuelta a la hoja. Nada. Abrió el sobre con dos dedos y miró dentro. Tampoco."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "carta-lacre",
+      "sujeto": "carta",
+      "atributo": "cierre",
+      "valor": "El sobre venía cerrado con un goterón de lacre rojo, sin sello, aplastado con algo liso",
+      "peso": "estructural",
+      "saben": [
+        "irene",
+        "tomas"
+      ],
+      "cita": "Lo cerraba un goterón de lacre rojo, sin sello, aplastado con algo liso."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "lacre-raro",
+      "sujeto": "carta",
+      "atributo": "lacre_inusual",
+      "valor": "El lacre es raro en Puerto Sombra: hace años que las cartas se pegan con goma y las de la capitanía llevan tampón morado",
+      "peso": "estructural",
+      "saben": [
+        "irene"
+      ],
+      "cita": "Hacía años que en Puerto Sombra las cartas se pegaban con goma, y las de la capitanía traían un tampón morado que manchaba los dedos."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "carta-letra",
+      "sujeto": "carta",
+      "atributo": "letra",
+      "valor": "El nombre entero de Irene está escrito en mayúsculas de imprenta, hechas para que no se reconozca la mano",
+      "peso": "estructural",
+      "saben": [
+        "irene"
+      ],
+      "cita": "Su nombre entero, en mayúsculas de imprenta, de las que se hacen despacio para que no se sepa de quién es la mano."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "carta-papel",
+      "sujeto": "carta",
+      "atributo": "papel",
+      "valor": "El papel del sobre es de más cuerpo que el que se vende en el estanco",
+      "peso": "ambiental",
+      "saben": [
+        "irene"
+      ],
+      "cita": "Papel de más cuerpo que el que vendían en el estanco."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "carta",
+      "atributo": "portador",
+      "valor": "irene",
+      "peso": "estructural",
+      "cita": "Lo guardó en el bolsillo del delantal, junto a la llave de bronce."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "carta-hallazgo",
+      "sujeto": "carta",
+      "atributo": "hallazgo",
+      "valor": "Tomás dice que encontró el sobre en el poyo de la capitanía, con el nombre de Irene y una moneda encima, sin nadie cerca",
+      "modo": "personaje:tomas",
+      "peso": "estructural",
+      "saben": [
+        "tomas",
+        "irene"
+      ],
+      "cita": "—Estaba en el poyo de la capitanía. Con su nombre. [...] —No había nadie. Estaba ahí, con una moneda encima."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "estanco-sin-lacre",
+      "sujeto": "estanco",
+      "atributo": "lacre",
+      "valor": "Tomás dice que en el estanco no se vende lacre",
+      "modo": "personaje:tomas",
+      "peso": "ambiental",
+      "saben": [
+        "tomas",
+        "irene"
+      ],
+      "cita": "—En el estanco no hay de eso. Yo me sé todo el estanco."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "tomas-no-abrio",
+      "sujeto": "tomas",
+      "valor": "Tomás dice que no ha abierto la carta por el camino; no ve su contenido",
+      "modo": "personaje:tomas",
+      "peso": "ambiental",
+      "cita": "—Yo no la he abierto."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "tomas-escamas",
+      "sujeto": "tomas",
+      "valor": "Tomás se queda con las dos escamas de lacre rojo que cayeron al partirlo",
+      "peso": "estructural",
+      "saben": [
+        "irene",
+        "tomas"
+      ],
+      "cita": "las manos del chico, que apretaban las escamas de lacre como si fueran a valer algo"
+    },
+    {
+      "tipo": "hecho",
+      "ref": "irene-deduce",
+      "sujeto": "irene",
+      "valor": "Irene piensa que quien dejó el sobre contaba con que alguien, Tomás, lo llevaría: sabía que el chico pasa por la capitanía antes de que abran",
+      "modo": "pensamiento:irene",
+      "peso": "estructural",
+      "cita": "Alguien había puesto una moneda encima de un sobre y se había ido, seguro de que el recado llegaría."
+    },
+    {
+      "tipo": "hecho",
+      "ref": "oferta-moneda",
+      "sujeto": "irene",
+      "valor": "Irene ofrece a Tomás una moneda a cambio de que conteste a una sola pregunta; la pregunta queda sin contestar",
+      "peso": "estructural",
+      "saben": [
+        "irene",
+        "tomas"
+      ],
+      "cita": "—Esta es tuya si me contestas a una cosa. A una sola, y a esa."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "irene",
+      "valor": "Irene deja arriba la mecha sin recortar; la alcuza y las tijeras quedan en el escalón ochenta y siete",
+      "peso": "ambiental",
+      "cita": "Arriba, la mecha seguía sin recortar."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "tomas",
+      "atributo": "trato:irene",
+      "valor": "usted",
+      "peso": "ambiental",
+      "cita": "—Que es para usted —dijo el chico—."
+    },
+    {
+      "tipo": "hecho",
+      "sujeto": "irene",
+      "atributo": "trato:tomas",
+      "valor": "tú",
+      "peso": "ambiental",
+      "cita": "—Entonces ya has cobrado."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "irene",
+      "hecho": "@carta-hallazgo",
+      "nivel": "sabe",
+      "fuente": "tomas",
+      "cita": "—No había nadie. Estaba ahí, con una moneda encima."
+    },
+    {
+      "tipo": "conocimiento",
+      "quien": "tomas",
+      "hecho": "@carta-contenido",
+      "nivel": "ignora",
+      "detalle": "Ve a Irene leer y guardar la carta, pero no sabe qué dice; pregunta si es de dinero",
+      "cita": "—¿Es de dinero? —dijo Tomás—."
+    },
+    {
+      "tipo": "movimiento",
+      "hilo": "h-carta",
+      "mov": "plantar",
+      "descripcion": "Llega la carta anónima con lacre rojo; Irene empieza a preguntar por quién la dejó",
+      "cita": "—¿Quién sabe que tú pasas por la capitanía antes de que abran?"
+    },
+    {
+      "tipo": "movimiento",
+      "hilo": "h-padre",
+      "mov": "plantar",
+      "descripcion": "La carta niega lo que Irene siempre oyó sobre su padre: que se ahogó",
+      "cita": "EL PADRE DE IRENE VALCÁRCEL NO SE AHOGÓ."
+    },
+    {
+      "tipo": "pista",
+      "id": "p-lacre",
+      "hilo": "h-carta",
+      "descripcion": "El sobre viene cerrado con lacre rojo sin sello, que nadie usa ya en el pueblo y no se vende en el estanco",
+      "sutileza": 4,
+      "mecanismo": "objeto",
+      "clase_pista": "verdadera",
+      "cita": "Lo cerraba un goterón de lacre rojo, sin sello, aplastado con algo liso."
+    },
+    {
+      "tipo": "pista",
+      "id": "p-papel",
+      "hilo": "h-carta",
+      "descripcion": "El papel es de más cuerpo que el del estanco y la letra, mayúsculas de imprenta para ocultar la mano",
+      "sutileza": 6,
+      "mecanismo": "detalle",
+      "clase_pista": "verdadera",
+      "cita": "Papel de más cuerpo que el que vendían en el estanco."
+    },
+    {
+      "tipo": "pista",
+      "id": "p-moneda",
+      "hilo": "h-carta",
+      "descripcion": "Quien dejó el sobre puso una moneda encima y conocía la ruta del recadero antes de que abriera la capitanía",
+      "sutileza": 5,
+      "mecanismo": "comportamiento",
+      "clase_pista": "verdadera",
+      "cita": "Alguien había puesto una moneda encima de un sobre y se había ido, seguro de que el recado llegaría."
+    }
+  ],
+  "usa": [
+    {
+      "tipo": "objeto",
+      "quien": "irene",
+      "objeto": "carta",
+      "cita": "Irene se limpió las manos en el delantal y cogió el sobre."
+    },
+    {
+      "tipo": "objeto",
+      "quien": "irene",
+      "objeto": "llave",
+      "cita": "junto a la llave de bronce"
+    }
+  ],
+  "dialogos": [
+    {
+      "quien": "tomas",
+      "linea": "Que es para usted"
+    },
+    {
+      "quien": "irene",
+      "linea": "¿Quién la manda?"
+    },
+    {
+      "quien": "tomas",
+      "linea": "Estaba en el poyo de la capitanía. Con su nombre. Yo iba a por el pan de mi tía, que hoy no hay, porque al del horno se le ha..."
+    },
+    {
+      "quien": "tomas",
+      "linea": "No había nadie. Estaba ahí, con una moneda encima."
+    },
+    {
+      "quien": "irene",
+      "linea": "Entonces ya has cobrado."
+    },
+    {
+      "quien": "tomas",
+      "linea": "¿Eso qué es? ¿Cera?"
+    },
+    {
+      "quien": "tomas",
+      "linea": "En el estanco no hay de eso. Yo me sé todo el estanco."
+    },
+    {
+      "quien": "irene",
+      "linea": "Para que se note si alguien la abre por el camino."
+    },
+    {
+      "quien": "tomas",
+      "linea": "¿Es de dinero? Mi padre dice que las cartas sin remite son de dinero o de muerto."
+    },
+    {
+      "quien": "irene",
+      "linea": "Tu padre dice muchas cosas."
+    },
+    {
+      "quien": "irene",
+      "linea": "Esta es tuya si me contestas a una cosa. A una sola, y a esa."
+    },
+    {
+      "quien": "irene",
+      "linea": "¿Quién sabe que tú pasas por la capitanía antes de que abran?"
+    }
+  ]
+}

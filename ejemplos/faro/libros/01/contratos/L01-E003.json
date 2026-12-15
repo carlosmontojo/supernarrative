@@ -1,0 +1,9 @@
+{"id": "L01-E003", "capitulo": 2, "pov": "irene", "presentes": ["irene", "lucia"], "lugar": "casa-lucia", "t": 2.0, "despues_de": ["L01-E002"],
+ "tipo": "vinculo", "quiere": "que alguien le diga la verdad sin rodeos", "obstaculo": "Lucía dirá quién escribió la carta, pero no quién es el padre: eso no le toca a ella",
+ "giro": "de recelo a certeza a medias", "emocion_lector": "ternura y urgencia", "gancho": "promesa", "palabras": 650,
+ "hilos": ["h-carta", "h-padre"],
+ "obligaciones": [
+   {"tipo": "movimiento", "hilo": "h-carta", "mov": "resolver", "descripcion": "Lucía admite que la carta es suya."},
+   {"tipo": "movimiento", "hilo": "h-padre", "mov": "casi_revelar", "descripcion": "Lucía no da el nombre; la manda a preguntarle «al que cojea» o algo equivalente."}],
+ "no_revelar": ["f-padre"],
+ "notas": "Escena lenta. Lucía no se levanta de la cama."}

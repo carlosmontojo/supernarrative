@@ -1,0 +1,60 @@
+{
+  "ops": [
+    {
+      "tipo": "regla_autor",
+      "id": "oficio-exposicion",
+      "categoria": "oficio",
+      "regla": "Nunca forzar la exposición: nadie revela información clave a un desconocido sin un motivo fuerte.",
+      "prioridad": 10
+    },
+    {
+      "tipo": "regla_autor",
+      "id": "oficio-ganar",
+      "categoria": "oficio",
+      "regla": "La información se gana con investigación, observación o deducción; no se regala.",
+      "prioridad": 10
+    },
+    {
+      "tipo": "regla_autor",
+      "id": "oficio-coincidencias",
+      "categoria": "oficio",
+      "regla": "Las coincidencias pueden meter a los personajes en problemas, nunca sacarlos de ellos.",
+      "prioridad": 9
+    },
+    {
+      "tipo": "regla_autor",
+      "id": "oficio-pistas",
+      "categoria": "oficio",
+      "regla": "Una pista debe ser invisible en la primera lectura y evidente en la segunda.",
+      "prioridad": 9
+    },
+    {
+      "tipo": "regla_autor",
+      "id": "oficio-verosimilitud",
+      "categoria": "oficio",
+      "regla": "Antes de cada réplica: ¿esta persona diría esto, a esta otra, en este momento?",
+      "prioridad": 9
+    },
+    {
+      "tipo": "regla_autor",
+      "id": "oficio-subtexto",
+      "categoria": "oficio",
+      "regla": "En las escenas cargadas, nadie enuncia lo que siente; se nota en lo que hace y en lo que calla.",
+      "prioridad": 8
+    },
+    {
+      "tipo": "regla_autor",
+      "id": "oficio-especifico",
+      "categoria": "oficio",
+      "regla": "El detalle concreto que solo este personaje notaría vale más que cualquier adjetivo.",
+      "prioridad": 8
+    },
+    {
+      "tipo": "regla_autor",
+      "id": "oficio-consecuencias",
+      "categoria": "oficio",
+      "regla": "Lo grave deja residuo: el duelo, la culpa y el miedo duran más de una escena.",
+      "prioridad": 7
+    }
+  ]
+}

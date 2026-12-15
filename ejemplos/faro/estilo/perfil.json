@@ -1,0 +1,11 @@
+{
+  "nombre": "Costa seca",
+  "descripcion": "Tercera persona muy pegada a Irene. Frase corta que de vez en cuando se alarga una sola vez. Poca metáfora, y siempre de oficio (cabos, mechas, aceite, sal). El sentimiento no se nombra: se ve en las manos y en lo que no se contesta.",
+  "persona": "tercera", "tiempo": "pasado", "distancia": "cercana a Irene",
+  "parametros": {"frase_media": [6, 17], "dialogo_ratio": [0.1, 0.65]},
+  "negativa": ["nombrar la emoción", "cerrar un párrafo con una sentencia", "más de un símil por página", "adjetivos de dos en dos"],
+  "negativa_literal": ["de repente", "sin embargo"],
+  "tics": [],
+  "modos": {"dialogo": "réplicas breves; la acotación, si la hay, es un gesto y no un adverbio"},
+  "voces": {"irene": "mira manos, herramientas y cierres antes que caras; cuenta escalones; su ironía no avisa"}
+}

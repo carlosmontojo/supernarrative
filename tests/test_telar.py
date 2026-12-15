@@ -262,7 +262,8 @@ class Contexto(Base):
         self.assertIn("Lucía muere", md)  # resumen de la escena anterior
         self.assertIn("tocaban a muerto", md)  # prosa de la escena anterior
         self.assertIn("f-padre", meta["hechos"])
-        self.assertNotIn("Valdoria", md)  # Tomás y su ciudad no pintan nada en esta escena
+        self.assertNotIn("### Tomás", md)  # quien no está en la escena no ocupa sitio, salvo en el índice
+        self.assertIn("`tomas` Tomás", md)
 
     def test_presupuesto(self):
         _, meta = self.paquete()

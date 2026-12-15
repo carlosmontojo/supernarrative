@@ -1,0 +1,9 @@
+{"id": "L01-E002", "capitulo": 1, "pov": "irene", "presentes": ["irene", "marcos"], "lugar": "muelle", "t": 1.4, "despues_de": ["L01-E001"],
+ "tipo": "conflicto", "quiere": "que Marcos, que lleva toda la vida en el puerto, le diga de dónde sale ese lacre", "obstaculo": "Marcos reconoce el lacre y no puede decirlo",
+ "giro": "de confianza a recelo", "emocion_lector": "sospecha de Marcos", "gancho": "decision", "palabras": 600, "estilo_modo": "dialogo",
+ "hilos": ["h-carta", "h-padre"],
+ "obligaciones": [
+   {"tipo": "movimiento", "hilo": "h-carta", "mov": "complicar", "descripcion": "Marcos da una explicación falsa o a medias sobre el lacre."},
+   {"tipo": "movimiento", "hilo": "h-padre", "mov": "plantar", "descripcion": "Una siembra sutil de que Marcos tiene algo que ver: el lector puede notarlo; Irene, no del todo."}],
+ "no_revelar": ["f-padre", "f-autora"],
+ "notas": "Irene no enseña el contenido de la carta, solo el lacre. Marcos miente como miente él: con otra pregunta o con un dato cierto que no viene a cuento."}

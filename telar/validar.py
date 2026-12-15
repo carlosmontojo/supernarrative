@@ -70,7 +70,7 @@ def validar(canon, proyecto, contrato, delta, texto, paquete_meta=None):
             modo, dicho_por = modo_de(op)
             if modo not in MODOS:
                 inf.add("bloqueante", "modo_desconocido", f"Operación {i}: modo {op.get('modo')!r} no reconocido.", op=i)
-            if modo == "personaje" and not dicho_por:
+            if modo in ("personaje", "pensamiento") and not dicho_por:
                 inf.add("importante", "dicho_sin_autor", f"Operación {i}: un dicho de personaje debe indicar quién lo dice (modo «personaje:<id>»).", op=i)
             a = op.get("atributo", "nota")
             if op.get("clase") == "tipado" and base_atributo(a) not in ATRIBUTOS:

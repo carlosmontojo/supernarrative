@@ -14,12 +14,13 @@ def _cita(op):
     return f" — «{op['cita']}»" if op.get("cita") else ""
 
 
-def describir_op(canon, op):
+def describir_op(canon, op, locales=None):
     t = op["tipo"]
     n = canon.nombre
     if t == "hecho":
         modo, dicho = modo_de(op)
-        prefijo = "" if modo == "narrador" else (f"[dicho por {n(dicho)}] " if modo == "personaje" else f"[{modo}] ")
+        prefijo = "" if modo == "narrador" else (f"[dicho por {n(dicho)}] " if modo == "personaje" else
+                                                 f"[piensa {n(dicho)}] " if modo == "pensamiento" else f"[{modo}] ")
         if es_tipado(op):
             return f"{prefijo}{n(op['sujeto'])} · {op['atributo']} = {op['valor']}"
         return f"{prefijo}{n(op['sujeto'])}: {op['valor']}"
@@ -28,7 +29,11 @@ def describir_op(canon, op):
     if t == "conocimiento":
         quien = "El lector" if op["quien"] == "lector" else n(op["quien"])
         h = canon.hecho(op["hecho"]) if not op["hecho"].startswith("@") else None
-        que = (f"{n(h['sujeto'])} · {h['atributo']}: {h['valor']}" if h and h["clase"] == "tipado" else h["valor"]) if h else op["hecho"]
+        local = (locales or {}).get(op["hecho"])
+        if local:
+            que = local.get("descripcion") or str(local.get("valor"))
+        else:
+            que = (f"{n(h['sujeto'])} · {h['atributo']}: {h['valor']}" if h and h["clase"] == "tipado" else h["valor"]) if h else op["hecho"]
         extra = f" (cree: {op['detalle']})" if op.get("detalle") else ""
         via = f", por {n(op['fuente'])}" if op.get("fuente") else ""
         return f"{quien} → {op.get('nivel', 'sabe')}: «{que}»{extra}{via}"
@@ -66,6 +71,7 @@ def es_estructural(op):
 def diff(canon, contrato, delta, informe):
     """Diff de canon ordenado por riesgo: primero lo que choca, luego lo estructural, al final lo ambiental."""
     ops = delta.get("ops", [])
+    locales = {"@" + o["ref"]: o for o in ops if o.get("ref")}
     con_hallazgo = {}
     for h in informe:
         if "op" in h:
@@ -83,7 +89,7 @@ def diff(canon, contrato, delta, informe):
         out.append("## 1. Requiere tu atención")
         out.append("")
         for i in sorted(con_hallazgo):
-            out.append(f"- **{describir_op(canon, ops[i])}**{_cita(ops[i])}")
+            out.append(f"- **{describir_op(canon, ops[i], locales)}**{_cita(ops[i])}")
             for h in con_hallazgo[i]:
                 out.append(f"  - {ROTULO[h['grav']]} · {h['mensaje']}" + (f" Canon: «{h['evidencia']}»" if h.get("evidencia") else ""))
         for h in sueltos:
@@ -101,12 +107,12 @@ def diff(canon, contrato, delta, informe):
                 previo = canon.vigente(o["sujeto"], o["atributo"], o.get("desde", contrato["t"]))
                 if previo and previo["valor"] != str(o["valor"]):
                     cierre = f" (antes: {previo['valor']})"
-            out.append(f"- {describir_op(canon, o)}{cierre}{_cita(o)}")
+            out.append(f"- {describir_op(canon, o, locales)}{cierre}{_cita(o)}")
         out.append("")
     if ambientales:
         out += [f"## 3. Detalle ambiental ({len(ambientales)})", ""]
         for i, o in ambientales:
-            out.append(f"- {describir_op(canon, o)}{_cita(o)}")
+            out.append(f"- {describir_op(canon, o, locales)}{_cita(o)}")
         out.append("")
     notas = [h for h in sueltos if h["grav"] == "nota"]
     if notas:
