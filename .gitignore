@@ -1,10 +1,7 @@
-# User data - never commit
+# Las novelas del autor viven en source/ y no se publican con la herramienta
 source/*
 !source/.gitkeep
-db/*.db
-db/*.db-shm
-db/*.db-wal
-db/snapshots/
+.telar/
 exports/
 
 # Python
@@ -12,15 +9,13 @@ __pycache__/
 *.pyc
 *.pyo
 
-# OS
+# SO e IDE
 .DS_Store
 Thumbs.db
-
-# IDE
 .vscode/
 .idea/
 *.swp
-*.swo
 
-# Claude Code
-.claude/
+# Claude Code: solo se versionan los agentes
+.claude/*
+!.claude/agents/
