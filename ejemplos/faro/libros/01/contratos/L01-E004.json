@@ -1,4 +1,4 @@
-{"id": "L01-E004", "capitulo": 2, "pov": "irene", "presentes": ["irene", "marcos"], "lugar": "faro", "t": 2.4, "despues_de": ["L01-E003"],
+{"id": "L01-E004", "capitulo": 2, "pov": "irene", "presentes": ["irene", "marcos"], "lugar": "faro", "t": 2.8, "despues_de": ["L01-E003"],
  "tipo": "revelacion", "quiere": "no tener que preguntarlo", "obstaculo": "él tampoco va a decirlo",
  "giro": "de «usted» a «tú»", "emocion_lector": "alivio contenido", "gancho": "ninguno", "palabras": 600,
  "hilos": ["h-padre"],
