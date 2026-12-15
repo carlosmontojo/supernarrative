@@ -38,7 +38,9 @@ def describir_op(canon, op, locales=None):
         via = f", por {n(op['fuente'])}" if op.get("fuente") else ""
         return f"{quien} → {op.get('nivel', 'sabe')}: «{que}»{extra}{via}"
     if t == "relacion":
-        dims = ", ".join(f"{k} {v:+g}" for k, v in op.get("dim", {}).items())
+        previa = canon.relacion(canon.resolver(op["de"]) or op["de"], canon.resolver(op["a"]) or op["a"])
+        antes = (previa or {}).get("dim", {})
+        dims = ", ".join(f"{k} {antes[k]:g} → {v:g}" if k in antes else f"{k} {v:g}" for k, v in op.get("dim", {}).items())
         return f"Relación {n(op['de'])} → {n(op['a'])}: {dims} {op.get('nota') or ''}".strip()
     if t == "hilo":
         return f"Hilo nuevo o actualizado «{op.get('nombre', op['id'])}» ({op.get('escala', 'libro')})"
