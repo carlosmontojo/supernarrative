@@ -253,7 +253,7 @@ def validar(canon, proyecto, contrato, delta, texto, paquete_meta=None):
             continue
         fuente = op.get("fuente")
         local = hechos_locales.get(op["hecho"])
-        suyo = bool(local) and (str(local.get("modo", "")).endswith(":" + fuente) or local.get("dicho_por") == fuente)
+        suyo = bool(local and fuente) and (str(local.get("modo", "")).endswith(":" + fuente) or local.get("dicho_por") == fuente)
         if fuente and fuente != "lector" and not op.get("mentira") and not suyo and not sabe(fuente, op["hecho"]):
             inf.add("importante", "fuente_no_sabe",
                     f"Operación {i}: {canon.nombre(op['quien'])} se entera por {canon.nombre(fuente)}, que no consta que lo sepa. "

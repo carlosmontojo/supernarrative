@@ -429,5 +429,20 @@ class Escala(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+
+class EjemploFaro(unittest.TestCase):
+    """El relato de demostración tiene que reconstruirse y reverificarse sin bloqueos."""
+
+    def test_reverificar_ejemplo(self):
+        from pathlib import Path
+        from telar.cli import main
+        raiz = Path(__file__).resolve().parent.parent / "ejemplos" / "faro"
+        import io, contextlib
+        with contextlib.redirect_stdout(io.StringIO()) as salida:
+            self.assertEqual(main(["-p", str(raiz), "reconstruir"]), 0)
+            self.assertEqual(main(["-p", str(raiz), "reverificar", "--todo"]), 0)
+        self.assertIn("0 con problemas", salida.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
