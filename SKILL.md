@@ -23,6 +23,18 @@ Dentro de la carpeta del proyecto, `-p` sobra. A cada subagente hay que darle es
 5. **Un bloqueante no se discute ni se esquiva.** Se arregla el texto, o el autor decide cambiar el canon. Nunca se retoca el delta para que la verificación salga limpia.
 6. **La base de datos es derivada.** La verdad son los archivos de `canon/` y `libros/`. No edites `.telar/canon.db`; se regenera con `reconstruir`.
 
+## Aislamiento entre novelas
+
+Dos novelas que no son de la misma serie no se ven ni se parecen. Esto no es una recomendación: es una regla con tres cierres.
+
+1. **Una novela activa.** Antes de trabajar: `$TELAR activar source/<proyecto>`. Mientras esté activa, un guardia (`bin/telar-guardia`, conectado en `.claude/settings.json`) bloquea cualquier lectura, búsqueda o edición de las demás novelas, del relato de demostración y de las pruebas. Vale también para los subagentes. No intentes rodearlo.
+2. **Una conversación por novela.** El guardia cierra archivos, no la memoria de la conversación. Si en esta conversación ya se ha trabajado en otra novela, dilo al autor y pide empezar una nueva antes de planificar o escribir. Nunca guardes contenido de una novela (nombres, tramas, frases, estilo) en la memoria persistente ni en `CLAUDE.md`.
+3. **Comparación por código.** `$TELAR contagio` compara la novela con las demás sin que nadie tenga que leerlas: nombres repetidos, frases idénticas, ejemplares copiados, perfil de estilo calcado y ritmo de prosa. Pásalo al terminar el canon base y el perfil de estilo, y al cerrar cada capítulo. `verificar` avisa además, escena a escena, de nombres y frases de otra novela (`contagio_nombre`, `contagio_frase`).
+
+Al empezar una novela, todo se decide desde cero para ella: nombres, lugares, motivos, perfil de estilo y pasajes ejemplares. No reutilices el perfil ni los ejemplares de otra obra, ni «el estilo de la anterior» como punto de partida. Los ejemplos de `docs/FORMATO.md` usan nombres de relleno; no los copies.
+
+Solo comparten mundo los proyectos que declaran la misma `"serie"` en su `telar.json` (o `telar nuevo --serie NOMBRE`). Una serie normal es un único proyecto con varios libros.
+
 ## Empezar un proyecto
 
 ```bash
@@ -69,13 +81,13 @@ Notas sobre el ciclo:
 ## Consultar el canon
 
 ```bash
-$TELAR consultar estado Irene --en L01-E012     # estado exacto justo antes de esa escena
-$TELAR consultar sabe Marcos --en L01-E012
+$TELAR consultar estado <personaje> --en L01-E012     # estado exacto justo antes de esa escena
+$TELAR consultar sabe <personaje> --en L01-E012
 $TELAR consultar sabe lector
 $TELAR consultar quien-sabe "padre"
-$TELAR consultar relacion Irene Marcos
+$TELAR consultar relacion <uno> <otro>
 $TELAR consultar hilos | pistas | tiempo
-$TELAR consultar buscar "lacre rojo"            # texto del manuscrito y hechos
+$TELAR consultar buscar "<palabras>"            # texto del manuscrito y hechos
 ```
 
 Ante cualquier duda sobre un dato, consulta. No respondas de memoria.

@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Guardia de aislamiento entre novelas (hook PreToolUse de Claude Code).
+
+Mientras haya una novela activa (`telar activar RUTA`), impide leer, buscar o tocar los archivos
+de cualquier otra novela que no sea de su misma serie, y también el relato de demostración, las
+pruebas y la herramienta antigua, que contienen texto de ficción ajeno. Sin novela activa no hace nada.
+
+Recibe por la entrada estándar el JSON de la llamada. Sale con código 2 para bloquearla.
+Es una barrera contra el contagio por descuido, no una medida de seguridad.
+"""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(os.environ.get("TELAR_RAIZ") or Path(__file__).resolve().parent.parent).resolve()
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from telar.aislamiento import activa, misma_obra  # noqa: E402
+
+ZONAS = ("source", "ejemplos")       # carpetas que contienen novelas
+AJENAS = ("tests", "legacy")         # carpetas de la herramienta con ficción de ejemplo
+
+
+def dentro(p, d):
+    try:
+        p.relative_to(d)
+        return True
+    except ValueError:
+        return False
+
+
+def main():
+    act = activa(RAIZ)
+    if not act:
+        return 0
+    act = act.resolve()
+    try:
+        llamada = json.load(sys.stdin)
+    except Exception:
+        return 0
+    herramienta = llamada.get("tool_name", "")
+    entrada = llamada.get("tool_input") or {}
+    cwd = Path(llamada.get("cwd") or os.getcwd()).resolve()
+
+    prohibidas = []  # (carpeta, etiqueta)
+    for z in ZONAS:
+        zona = RAIZ / z
+        if zona.is_dir():
+            for d in sorted(zona.iterdir()):
+                if d.is_dir() and not misma_obra(d, act) and not dentro(act, d.resolve()):
+                    prohibidas.append((d.resolve(), f"otra novela ({z}/{d.name})"))
+    solo_lectura = [((RAIZ / a).resolve(), f"la carpeta {a}/ de la herramienta") for a in AJENAS if (RAIZ / a).is_dir()]
+
+    def vetar(motivo):
+        print(f"Telar · aislamiento: bloqueado porque toca {motivo}. La novela activa es {act}. "
+              "Cada novela se escribe sin ver las demás. Si de verdad necesitas salir de ella, "
+              "pide al autor que ejecute «telar activar --ninguna».", file=sys.stderr)
+        return 2
+
+    def revisar_ruta(texto, barrido=False, extra=()):
+        if not texto:
+            return None
+        p = Path(texto)
+        p = (p if p.is_absolute() else cwd / p).resolve()
+        for d, etiqueta in prohibidas + list(extra):
+            if dentro(p, d):
+                return etiqueta
+            if barrido and dentro(d, p):
+                return f"una búsqueda que barre {etiqueta}; limítala a la carpeta de la novela activa"
+        return None
+
+    if herramienta in ("Read", "Edit", "Write", "NotebookEdit"):
+        m = revisar_ruta(entrada.get("file_path") or entrada.get("notebook_path"), extra=solo_lectura)
+        return vetar(m) if m else 0
+
+    if herramienta in ("Grep", "Glob"):
+        m = revisar_ruta(entrada.get("path") or str(cwd), barrido=True, extra=solo_lectura)
+        if not m:
+            patron = str(entrada.get("pattern") or "") + " " + str(entrada.get("glob") or "")
+            for d, etiqueta in prohibidas:
+                if str(d) in patron or f"{d.parent.name}/{d.name}" in patron:
+                    m = etiqueta
+        return vetar(m) if m else 0
+
+    if herramienta == "Bash":
+        orden = str(entrada.get("command") or "")
+        for d, etiqueta in prohibidas:
+            if dentro(cwd, d):
+                return vetar(etiqueta)
+            rel = f"{d.parent.name}/{d.name}"
+            if str(d) in orden or re.search(rf"(?<![\w-]){re.escape(rel)}(?![\w-])", orden) \
+                    or re.search(rf"\.\./{re.escape(d.name)}(?![\w-])", orden):
+                return vetar(etiqueta)
+        if prohibidas:
+            for z in ZONAS:
+                # «source», «source/», «source/*»: barridos de toda la carpeta de novelas
+                fin = r"""(?=[\s"';|&)]|$)"""
+                if re.search(rf"(?<![\w.-]){z}/[^\s/\"';|&)]*[*?\[{{]", orden) \
+                        or re.search(rf"(?<![\w./-]){z}(/\*+|/){fin}", orden) \
+                        or re.search(rf"[^;&|(\s]\s+{z}{fin}", orden) \
+                        or re.search(rf"{re.escape(str(RAIZ / z))}(/\*+|/)?{fin}", orden):
+                    return vetar(f"toda la carpeta {z}/, donde hay otras novelas")
+        return 0
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

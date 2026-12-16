@@ -19,3 +19,7 @@ Thumbs.db
 # Claude Code: solo se versionan los agentes
 .claude/*
 !.claude/agents/
+!.claude/settings.json
+
+# Marca de la novela activa (local a cada máquina)
+.telar-activo

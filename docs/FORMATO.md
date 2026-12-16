@@ -2,7 +2,9 @@
 
 Tres documentos JSON gobiernan cada escena: el **contrato** (antes de escribir), el **delta** (lo que la escena cambia en el canon) y la **lectura** (informe del lector en frío). El **canon base** usa el mismo formato de operaciones que el delta.
 
-Los identificadores son cortos, en minúsculas y estables: `irene`, `faro`, `h-carta`. Las escenas se llaman `L01-E003` (libro 1, escena 3).
+> Los ejemplos de este documento usan nombres de relleno a propósito (`personaje-a`, `lugar-x`). No los copies: los nombres, lugares y objetos de cada novela se inventan para esa novela.
+
+Los identificadores son cortos, en minúsculas y estables: `personaje-a`, `lugar-x`, `h-misterio`. Las escenas se llaman `L01-E003` (libro 1, escena 3).
 
 ## Contrato — `libros/NN/contratos/ID.json`
 
@@ -12,29 +14,29 @@ Corto a propósito. Distingue dos o tres obligaciones duras de lo que es solo in
 {
   "id": "L01-E003",
   "capitulo": 2,
-  "pov": "irene",
-  "presentes": ["irene", "marcos"],
-  "lugar": "faro",
+  "pov": "personaje-a",
+  "presentes": ["personaje-a", "personaje-b"],
+  "lugar": "lugar-x",
   "t": 3.0,
   "t_incierto": false,
   "modo": "normal",
   "despues_de": ["L01-E002"],
   "tipo": "conflicto",
-  "quiere": "que Marcos admita quién le dio la carta",
+  "quiere": "que PersonajeB admita lo que oculta",
   "obstaculo": "él finge no saber nada",
   "giro": "de confianza a sospecha",
   "emocion_lector": "inquietud",
   "gancho": "pregunta",
   "palabras": 900,
   "estilo_modo": "dialogo",
-  "hilos": ["h-carta"],
+  "hilos": ["h-misterio"],
   "obligaciones": [
-    {"tipo": "movimiento", "hilo": "h-carta", "mov": "complicar", "descripcion": "La carta debe complicarse, no aclararse"}
+    {"tipo": "movimiento", "hilo": "h-misterio", "mov": "complicar", "descripcion": "El misterio debe complicarse, no aclararse"}
   ],
   "no_revelar": ["f-padre"],
   "reglas": ["r-marea"],
   "ecos": ["L01-E001#2"],
-  "buscar": ["lacre rojo"],
+  "buscar": ["palabras clave"],
   "notas": ""
 }
 ```
@@ -54,10 +56,10 @@ Corto a propósito. Distingue dos o tres obligaciones duras de lo que es solo in
   "escena": "L01-E003",
   "resumen": "Dos o tres frases: qué pasa y qué cambia.",
   "meta": {"tension": 6, "tipo": "conflicto", "gancho": "pregunta", "t_fin": 3.1},
-  "presentes": ["irene", "marcos"],
+  "presentes": ["personaje-a", "personaje-b"],
   "ops": [],
   "usa": [],
-  "dialogos": [{"quien": "irene", "linea": "No esperaba verle tan pronto"}]
+  "dialogos": [{"quien": "personaje-a", "linea": "primeras palabras de la réplica"}]
 }
 ```
 
@@ -133,8 +135,8 @@ Si alguien se entera por otro, `fuente` es quien se lo dice. Si la fuente miente
 Es lo que permite al código cazar los errores más graves. Hay que declarar:
 
 ```json
-{"tipo": "conocimiento", "quien": "irene", "hecho": "f-padre", "cita": "—Sé lo de mi padre."}
-{"tipo": "objeto", "quien": "irene", "objeto": "llave", "cita": "sacó la llave"}
+{"tipo": "conocimiento", "quien": "personaje-a", "hecho": "f-secreto", "cita": "frase literal en la que se nota que lo sabe"}
+{"tipo": "objeto", "quien": "personaje-a", "objeto": "objeto-x", "cita": "frase literal en la que lo usa"}
 {"tipo": "regla", "regla": "r-marea", "coste_pagado": true, "cita": "la fiebre le duró hasta el alba"}
 ```
 
@@ -148,13 +150,13 @@ Es lo que permite al código cazar los errores más graves. Hay que declarar:
 {
   "pasaria_pagina": true,
   "por_que": "…",
-  "preguntas": ["¿Quién dejó la carta?"],
-  "predicciones": ["Marcos sabe más de lo que dice"],
+  "preguntas": ["pregunta que el lector se hace ahora"],
+  "predicciones": ["lo que el lector cree que va a pasar"],
   "aburrimiento": [],
   "confusion": [],
   "emocion": "inquietud",
   "tension": 6,
-  "apego": {"irene": 4}
+  "apego": {"personaje-a": 4}
 }
 ```
 
@@ -174,7 +176,7 @@ Es lo que permite al código cazar los errores más graves. Hay que declarar:
   "negativa_literal": ["de repente"],
   "tics": ["\\bsin embargo\\b"],
   "modos": {"dialogo": "réplicas breves, acotación mínima"},
-  "voces": {"irene": "ironía seca; observa manos y herramientas antes que caras"}
+  "voces": {"personaje-a": "cómo habla y en qué se fija este personaje, en una línea"}
 }
 ```
 
@@ -183,7 +185,7 @@ Los pasajes ejemplares van en `estilo/ejemplares/*.md`. `parametros` son alarmas
 ## Dudas frecuentes al extraer
 
 - **¿El lector se entera solo?** Sí: todo hecho del narrador (y todo evento) de una escena pasa al conocimiento del lector, salvo que lleve `oculto: true`. Los personajes no: solo saben lo que se declara en `saben`, lo que presencian como participantes o testigos de un `evento`, o lo que diga una operación `conocimiento`. `saben` no tiene por qué ser exhaustivo; pon a quienes importa.
-- **Lo que dice un papel.** El contenido de una carta, un cartel o un rumor escrito se registra como hecho libre del narrador sobre el objeto («La carta dice que…»). Que la carta lo diga no lo convierte en verdad ni revela al lector el hecho de fondo.
+- **Lo que dice un papel.** El contenido de un documento, un cartel o un rumor escrito se registra como hecho libre del narrador sobre el objeto («El documento dice que…»). Que la carta lo diga no lo convierte en verdad ni revela al lector el hecho de fondo.
 - **Hechos libres.** No se sobrescriben entre sí ni se validan: cada uno es una frase suelta. El `atributo` es solo una etiqueta.
 - **`usa` objeto.** Solo cuando alguien lo emplea o lo tiene en la mano de forma que importa quién lo lleva. `quien` es quien lo usa. Si el objeto cambia de manos en la escena, además va un hecho `portador`.
 - **Obligación `hecho` del contrato.** Se cumple si el delta trae algún hecho con ese `sujeto` (y ese `atributo`, si el contrato lo indica).

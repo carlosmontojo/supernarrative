@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from . import ErrorTelar, __version__
+from . import aislamiento
 from . import texto as tx
 from .canon import SABE, T_INF, Canon, canon_para, construir, reconstruir
 from .contexto import compilar
@@ -52,7 +53,7 @@ def cmd_nuevo(args):
     for sub in ("canon", "estilo/ejemplares", "plan", "libros/01/contratos", "libros/01/pendiente", "libros/01/escenas",
                 "libros/01/deltas", "libros/01/paquetes", "libros/01/lecturas"):
         (raiz / sub).mkdir(parents=True, exist_ok=True)
-    escribir_json(raiz / "telar.json", {"nombre": args.nombre or raiz.name, "idioma": args.idioma,
+    escribir_json(raiz / "telar.json", {"nombre": args.nombre or raiz.name, "idioma": args.idioma, "serie": args.serie or "",
                                          "dias_por_anio": 365, "umbrales": CFG_DEFECTO["umbrales"]})
     escribir_json(raiz / "canon" / "00-reglas.json", {"ops": [
         {"tipo": "regla_autor", "id": i, "categoria": "oficio", "regla": r, "prioridad": pr} for i, r, pr in REGLAS_POR_DEFECTO]})
@@ -65,7 +66,33 @@ def cmd_nuevo(args):
     (raiz / ".gitignore").write_text(".telar/\n", "utf-8")
     if args.git and not (raiz / ".git").exists():
         subprocess.run(["git", "init", "-q", str(raiz)], check=False)
-    print(f"Proyecto creado en {raiz}. Siguiente paso: escribe el canon base en canon/ y el perfil en estilo/.")
+    print(f"Proyecto creado en {raiz}. Siguiente paso: «telar activar {raiz}», y después el canon base en canon/ y el perfil en estilo/.\n"
+          "Esta novela está aislada de las demás: su estilo, sus nombres y sus ejemplares se deciden aquí, sin mirar otras obras.")
+
+
+def cmd_activar(args):
+    if args.ninguna:
+        aislamiento.desactivar()
+        print("Ninguna novela activa: el guardia de aislamiento queda apagado.")
+        return 0
+    if not args.ruta:
+        act = aislamiento.activa()
+        print(f"Novela activa: {act}" if act else "Ninguna novela activa.")
+        return 0
+    proy = Proyecto(args.ruta)
+    aislamiento.activar(proy.raiz)
+    otras = [aislamiento.titulo(v) for v in aislamiento.vecinos(proy)]
+    print(f"Novela activa: {proy.cfg.get('nombre')} ({proy.raiz}).")
+    print("Quedan fuera de alcance: " + (", ".join(otras) if otras else "no hay otras novelas") + ".")
+    print("Si vienes de trabajar en otra novela en esta misma conversación, empieza una conversación nueva: "
+          "el guardia cierra los archivos, no lo que ya se ha leído.")
+
+
+def cmd_contagio(args):
+    proy = _p(args)
+    md, graves = aislamiento.informe(proy)
+    print(md)
+    return 1 if graves else 0
 
 
 def cmd_reconstruir(args):
@@ -95,7 +122,11 @@ def cmd_contexto(args):
 def _verificar(proy, sid):
     contrato, delta, texto, pm, pendiente = _cargar(proy, sid)
     canon = canon_para(proy, sid)
-    return canon, contrato, delta, texto, validar(canon, proy, contrato, delta, texto, pm), pendiente
+    inf = validar(canon, proy, contrato, delta, texto, pm)
+    if not any(h["codigo"] in ("delta_ajeno", "op_desconocida", "campo_ausente") for h in inf):
+        for grav, codigo, mensaje in aislamiento.hallazgos_escena(proy, canon, texto):
+            inf.add(grav, codigo, mensaje)
+    return canon, contrato, delta, texto, inf, pendiente
 
 
 def cmd_verificar(args):
@@ -372,8 +403,12 @@ def main(argv=None):
 
     s = sub.add_parser("nuevo", help="Crear un proyecto")
     s.add_argument("ruta"); s.add_argument("--nombre"); s.add_argument("--idioma", default="es")
+    s.add_argument("--serie", help="Nombre de la serie, si esta obra comparte mundo con otros proyectos")
     s.add_argument("--sin-git", dest="git", action="store_false"); s.set_defaults(f=cmd_nuevo)
 
+    s = sub.add_parser("activar", help="Marcar la novela en la que se trabaja y aislarla de las demás")
+    s.add_argument("ruta", nargs="?"); s.add_argument("--ninguna", action="store_true"); s.set_defaults(f=cmd_activar)
+    sub.add_parser("contagio", help="Comparar esta novela con las demás: nombres, frases y estilo").set_defaults(f=cmd_contagio)
     sub.add_parser("reconstruir", help="Regenerar la base desde los archivos").set_defaults(f=cmd_reconstruir)
 
     s = sub.add_parser("contexto", help="Compilar el paquete de contexto de una escena")

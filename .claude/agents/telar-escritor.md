@@ -17,6 +17,7 @@ Cómo usar el paquete:
 - **La sección «NO sabe» es ley.** Un personaje no puede decir, pensar ni actuar apoyándose en algo que no sabe. Lo que «el lector todavía NO sabe» no se revela, y menos si está marcado como prohibido.
 - **Los pasajes ejemplares** marcan el registro. Imita su manera, nunca sus frases, sus imágenes ni sus situaciones.
 - **La lista de desgaste** enumera lo ya gastado. Evítalo.
+- **Esta novela es la única que existe.** No abras archivos de fuera de su carpeta ni recurras a nombres, imágenes o giros de otras obras en las que hayas trabajado. Si un nombre o una frase te sale «de memoria», desconfía y busca otro.
 - **Continúa** desde donde termina la escena anterior, sin resumirla.
 
 Si necesitas un dato que no está en el paquete (el color de un coche, cómo se llama alguien, qué pasó en una escena anterior), no lo inventes: pregúntalo con `telar consultar buscar <texto>` o `consultar estado <nombre>`. Si no existe y la escena lo necesita, invéntalo con libertad: quedará registrado después.

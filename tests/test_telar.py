@@ -21,6 +21,13 @@ from telar.proyecto import Proyecto, escribir_json, leer_json
 
 RAIZ = Path(__file__).resolve().parent.parent
 
+import os  # noqa: E402
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+
+# Las pruebas no deben compararse con las novelas reales del autor ni tocar su novela activa.
+os.environ["TELAR_RAIZ"] = tempfile.mkdtemp(prefix="telar-raiz-")
+
 # Escena limpia que sirve de base para sembrar errores (t=3, en el faro, Irene y Marcos).
 TEXTO_3 = """Irene encontró a Marcos esperando al pie del faro, con el sombrero en la mano.
 
@@ -428,6 +435,89 @@ class Escala(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+
+
+class Aislamiento(unittest.TestCase):
+    """Dos novelas que no son de la misma serie no pueden verse ni parecerse."""
+
+    @classmethod
+    def setUpClass(cls):
+        warnings.simplefilter("ignore", ResourceWarning)
+        cls.raiz = Path(tempfile.mkdtemp(prefix="telar-aisl-"))
+        cls.a = callar(F.crear, cls.raiz / "source" / "a")
+        callar(main, ["nuevo", str(cls.raiz / "source" / "b"), "--sin-git", "--nombre", "Otra novela"])
+        cls.b = Proyecto(cls.raiz / "source" / "b")
+        escribir_json(cls.b.raiz / "canon" / "01-mundo.json", {"ops": [
+            {"tipo": "entidad", "id": "bruno", "clase_entidad": "personaje", "nombre": "Bruno"}]})
+        (cls.raiz / "ejemplos" / "demo").mkdir(parents=True)
+        (cls.raiz / "tests").mkdir()
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.raiz, ignore_errors=True)
+
+    def test_escena_con_nombre_y_frase_de_otra_novela(self):
+        from telar import aislamiento
+        canon = reconstruir(self.b)
+        texto = "Bruno esperaba en la plaza. Irene subió la escalera del faro con la llave de bronce en el puño."
+        cods = {c: g for g, c, _ in aislamiento.hallazgos_escena(self.b, canon, texto)}
+        self.assertEqual(cods.get("contagio_nombre"), "importante")
+        self.assertIn("contagio_frase", cods)
+        self.assertEqual(aislamiento.hallazgos_escena(self.b, canon, "Bruno esperaba en la plaza con el abrigo puesto."), [])
+
+    def test_informe_y_misma_serie(self):
+        from telar import aislamiento
+        escribir_json(self.b.raiz / "canon" / "02-eco.json", {"ops": [
+            {"tipo": "entidad", "id": "irene2", "clase_entidad": "personaje", "nombre": "Irene"}]})
+        try:
+            salida = io.StringIO()
+            with redirect_stdout(salida):
+                self.assertEqual(main(["-p", str(self.b.raiz), "contagio"]), 1)
+            self.assertIn("Irene", salida.getvalue())
+            for p in (self.a, self.b):  # declaradas de la misma serie, dejan de compararse
+                cfg = leer_json(p.raiz / "telar.json"); cfg["serie"] = "saga"; escribir_json(p.raiz / "telar.json", cfg)
+            self.assertEqual(aislamiento.vecinos(Proyecto(self.b.raiz)), [])
+        finally:
+            (self.b.raiz / "canon" / "02-eco.json").unlink()
+            for p in (self.a, self.b):
+                cfg = leer_json(p.raiz / "telar.json"); cfg["serie"] = ""; escribir_json(p.raiz / "telar.json", cfg)
+
+    def guardia(self, herramienta, entrada, cwd=None):
+        r = subprocess.run([sys.executable, str(RAIZ / "bin" / "telar-guardia")],
+                           input=json.dumps({"tool_name": herramienta, "tool_input": entrada, "cwd": str(cwd or self.raiz)}),
+                           capture_output=True, text=True, env={**os.environ, "TELAR_RAIZ": str(self.raiz)})
+        return r.returncode
+
+    def test_guardia(self):
+        from telar import aislamiento
+        otra = str(self.a.raiz / "libros" / "01" / "escenas" / "L01-E001.md")
+        mia = str(self.b.raiz / "telar.json")
+        self.assertEqual(self.guardia("Read", {"file_path": otra}), 0)  # sin novela activa no hace nada
+        aislamiento.activar(self.b.raiz, self.raiz)
+        try:
+            casos = [
+                ("Read", {"file_path": otra}, 2),
+                ("Read", {"file_path": mia}, 0),
+                ("Edit", {"file_path": otra}, 2),
+                ("Read", {"file_path": str(self.raiz / "ejemplos" / "demo" / "x.md")}, 2),
+                ("Read", {"file_path": str(self.raiz / "tests" / "fabrica.py")}, 2),
+                ("Grep", {"pattern": "faro", "path": str(self.raiz)}, 2),
+                ("Grep", {"pattern": "faro", "path": str(self.b.raiz)}, 0),
+                ("Glob", {"pattern": "**/*.md", "path": str(self.raiz / "source")}, 2),
+                ("Bash", {"command": "cat source/a/libros/01/escenas/L01-E001.md"}, 2),
+                ("Bash", {"command": "grep -r faro source"}, 2),
+                ("Bash", {"command": "ls source/*/libros"}, 2),
+                ("Bash", {"command": f"cat {otra}"}, 2),
+                ("Bash", {"command": "python3 bin/telar -p source/b auditar"}, 0),
+                ("Bash", {"command": "source venv/bin/activate && python3 -m unittest discover -s tests"}, 0),
+            ]
+            for herramienta, entrada, esperado in casos:
+                with self.subTest(herramienta=herramienta, entrada=entrada):
+                    self.assertEqual(self.guardia(herramienta, entrada), esperado)
+            self.assertEqual(self.guardia("Bash", {"command": "cat ../a/telar.json"}, cwd=self.b.raiz), 2)
+            self.assertEqual(self.guardia("Bash", {"command": "ls"}, cwd=self.a.raiz), 2)
+        finally:
+            aislamiento.desactivar(self.raiz)
 
 
 class EjemploFaro(unittest.TestCase):

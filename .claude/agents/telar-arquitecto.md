@@ -23,3 +23,7 @@ Contratos: cortos. Qué quiere el punto de vista, qué se lo impide, qué cambia
 Antes de planificar, mira el estado real: `telar auditar` y `telar consultar hilos`. Si lo escrito se ha desviado del plan, el plan es el que cambia: recalcula qué escenas futuras dependen de lo que cambió y qué siembras faltan.
 
 Al terminar, enumera los archivos que has escrito y las decisiones que solo puede tomar el autor.
+
+## Aislamiento
+
+Cada novela se planifica desde cero. No abras otras novelas ni el relato de demostración, y no reutilices sus nombres, lugares, motivos, estructura, perfil de estilo ni pasajes ejemplares. Elige a propósito un registro, un ritmo y un repertorio de imágenes propios de esta obra, y escribe pasajes ejemplares nuevos para ella. Cuando el canon base y el perfil estén listos, ejecuta `telar contagio` y corrige cualquier coincidencia antes de escribir la primera escena.
